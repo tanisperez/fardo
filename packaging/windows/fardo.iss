@@ -115,6 +115,9 @@ italian.Archive=Archivio compresso
 english.About=Open, extract, make and change archives
 spanish.About=Abre, extrae, crea y cambia archivos comprimidos
 italian.About=Apri, estrai, crea e modifica archivi compressi
+english.CloseFirst=Fardo is open. Close its windows to uninstall it.
+spanish.CloseFirst=Fardo está abierto. Cierre sus ventanas para desinstalarlo.
+italian.CloseFirst=Fardo è aperto. Chiudi le sue finestre per disinstallarlo.
 
 [Tasks]
 Name: "addtopath"; Description: "{cm:AddToPath}"; GroupDescription: "{cm:Integration}"
@@ -224,6 +227,33 @@ begin
       Delete(Path, 1, 1);
   end;
   RegWriteExpandStringValue(HKEY_CURRENT_USER, EnvironmentKey, 'Path', Path);
+end;
+
+{ Whether Fardo is running: Windows lets nobody write in the file of an open program. }
+function IsOpen: Boolean;
+var
+  Exe: string;
+  Stream: TFileStream;
+begin
+  Result := False;
+  Exe := ExpandConstant('{app}\{#AppExe}');
+  if not FileExists(Exe) then
+    exit;
+  try
+    Stream := TFileStream.Create(Exe, fmOpenReadWrite or fmShareDenyNone);
+    Stream.Free;
+  except
+    Result := True;
+  end;
+end;
+
+{ An open Fardo would leave its file behind, and it may have changes that nobody saved: it asks to
+  close it instead of doing it. }
+function InitializeUninstall: Boolean;
+begin
+  Result := True;
+  while Result and not UninstallSilent and IsOpen do
+    Result := MsgBox(CustomMessage('CloseFirst'), mbError, MB_RETRYCANCEL) = IDRETRY;
 end;
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
