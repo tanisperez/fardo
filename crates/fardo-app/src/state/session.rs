@@ -273,6 +273,11 @@ impl Session {
         };
         let next = match self.cursor() {
             Some(at) => at.saturating_add_signed(delta).min(last),
+            // The keys that go to an end, from nowhere too.
+            None if delta.unsigned_abs() > last => match delta > 0 {
+                true => last,
+                false => 0,
+            },
             None if delta > 0 => 0,
             None => last,
         };
@@ -544,6 +549,16 @@ mod tests {
         rows.find(|row| session.tree.name(row.id) == name)
             .unwrap()
             .id
+    }
+
+    #[test]
+    fn the_keys_go_to_an_end_from_nowhere() {
+        for (delta, at) in [(3, 2), (-3, 0), (1, 0), (-1, 2)] {
+            let root = tempfile::tempdir().unwrap();
+            let mut session = session(root.path());
+            session.move_cursor(delta, false);
+            assert_eq!(session.cursor(), Some(at), "{delta}");
+        }
     }
 
     #[test]
