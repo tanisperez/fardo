@@ -32,6 +32,7 @@ fardo-cli = { path = "../fardo-cli" }
 embed-resource = "3"
 
 [dev-dependencies]
+gpui-kit = { workspace = true, features = ["test-support"] }
 tempfile = { workspace = true }
 pretty_assertions = { workspace = true }
 
