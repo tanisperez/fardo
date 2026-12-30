@@ -192,6 +192,28 @@ mod tests {
 
     use super::*;
 
+    /// `xdg-mime` only takes the types that the desktop entry says.
+    #[test]
+    fn the_packages_say_the_same_types() {
+        let every: String = GROUPS
+            .iter()
+            .flat_map(|group| group.types)
+            .map(|kind| format!("{kind};"))
+            .collect();
+        let line = format!("\nMimeType={every}\n");
+        let entry = include_str!("../../../../packaging/linux/codes.tanis.fardo.desktop");
+        let menu = include_str!(
+            "../../../../packaging/linux/servicemenus/codes.tanis.fardo.extract.desktop"
+        );
+        assert!(entry.contains(&line), "{line}");
+        assert!(menu.contains(&line), "{line}");
+        let installer = include_str!("../../../../packaging/windows/fardo.iss");
+        for extension in GROUPS.iter().flat_map(|group| group.extensions.split(' ')) {
+            let last = extension.rsplit('.').next().unwrap_or_default();
+            assert!(installer.contains(&format!("] \"{last}\"")), "{extension}");
+        }
+    }
+
     #[test]
     fn only_its_own_lines_go() {
         let text = "[Added Associations]\napplication/zip=codes.tanis.fardo.desktop;\n\

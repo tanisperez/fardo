@@ -1,0 +1,42 @@
+[Desktop Entry]
+Type=Service
+X-KDE-ServiceTypes=KonqPopupMenu/Plugin
+X-KDE-Protocols=file
+MimeType=all/all;
+Actions=zip;sevenz;zstd;options;
+X-KDE-Submenu=Compress with Fardo
+X-KDE-Submenu[es]=Comprimir con Fardo
+X-KDE-Submenu[gl]=Comprimir con Fardo
+X-KDE-Submenu[it]=Comprimi con Fardo
+
+[Desktop Action zip]
+Name=As ZIP
+Name[es]=En ZIP
+Name[gl]=En ZIP
+Name[it]=In ZIP
+Icon=codes.tanis.fardo
+Exec=fardo --as zip %F
+
+[Desktop Action sevenz]
+Name=As 7Z
+Name[es]=En 7Z
+Name[gl]=En 7Z
+Name[it]=In 7Z
+Icon=codes.tanis.fardo
+Exec=fardo --as 7z %F
+
+[Desktop Action zstd]
+Name=As TAR.ZST
+Name[es]=En TAR.ZST
+Name[gl]=En TAR.ZST
+Name[it]=In TAR.ZST
+Icon=codes.tanis.fardo
+Exec=fardo --as tar.zst %F
+
+[Desktop Action options]
+Name=With options…
+Name[es]=Con opciones…
+Name[gl]=Con opcións…
+Name[it]=Con opzioni…
+Icon=codes.tanis.fardo
+Exec=fardo --compress %F

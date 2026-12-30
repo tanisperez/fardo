@@ -1,0 +1,20 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Fardo
+GenericName=Archive Manager
+GenericName[es]=Gestor de archivos comprimidos
+GenericName[gl]=Xestor de ficheiros comprimidos
+GenericName[it]=Gestore di archivi
+Comment=Open, extract, make and change archives
+Comment[es]=Abre, extrae, crea y cambia archivos comprimidos
+Comment[gl]=Abre, extrae, crea e cambia ficheiros comprimidos
+Comment[it]=Apri, estrai, crea e modifica archivi compressi
+Exec=fardo %F
+Icon=codes.tanis.fardo
+Terminal=false
+Categories=Utility;Archiving;Compression;
+MimeType=application/zip;application/x-7z-compressed;application/x-compressed-tar;application/gzip;application/x-xz-compressed-tar;application/x-xz;application/x-zstd-compressed-tar;application/zstd;application/x-bzip2-compressed-tar;application/x-bzip2;application/x-tar;application/vnd.rar;application/vnd.efi.iso;application/vnd.ms-cab-compressed;application/vnd.debian.binary-package;application/x-rpm;
+Keywords=archive;compress;extract;unpack;zip;7z;tar;rar;iso;
+StartupNotify=true
+StartupWMClass=codes.tanis.fardo

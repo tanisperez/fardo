@@ -19,7 +19,7 @@ pub fn tool(folder: &Path, name: &str, arguments: &[&str]) -> Option<String> {
         .output();
     let output = match output {
         Ok(output) => output,
-        Err(_) if std::env::var_os("FARDO_REQUIRE_TOOLS").is_none() => {
+        Err(_) if std::env::var_os("FARDO_REQUIRE_TOOLS").is_none_or(|set| set.is_empty()) => {
             eprintln!("{name} is not installed: not checked");
             return None;
         }

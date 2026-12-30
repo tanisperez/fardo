@@ -4,9 +4,9 @@
 #   curl -fsSL https://fardo.tanis.codes/install.sh | bash
 #
 # It downloads the release tarball, checks it against the release's SHA256SUMS and lays it out
-# under a prefix (~/.local by default): the binary, the desktop entry with an absolute Exec and
-# the icons. A manifest of the installed files makes updates and
-# --uninstall exact. Run it again to update. Options: see usage below, or pass --help.
+# under a prefix (~/.local by default): the binary, the desktop entry and the menus of Dolphin with
+# an absolute Exec, and the icons. A manifest of the installed files makes updates and --uninstall
+# exact. Run it again to update. Options: see usage below, or pass --help.
 #
 # The release tarball ships this script too, in its top folder: fardo's in-app updater runs
 # it with --tarball on the tarball it downloaded and verified, and --prefix of the running copy.
@@ -96,8 +96,9 @@ uninstall() {
 
     local config=${XDG_CONFIG_HOME:-$HOME/.config}/$name
     local state=${XDG_STATE_HOME:-$HOME/.local/state}/$name
+    local cache=${XDG_CACHE_HOME:-$HOME/.cache}/$name
     if [[ $purge == 1 ]]; then
-        rm -rf "$config" "$state"
+        rm -rf "$config" "$state" "$cache"
         say "removed your settings ($config) and logs ($state)"
     else
         say "your settings ($config) and logs ($state) are kept, --purge removes them"
@@ -202,17 +203,20 @@ install_release() {
     mkdir -p "$prefix" 2>/dev/null || true
     [[ -w $prefix ]] || die "cannot write to $prefix, run it with sudo for a system prefix"
 
-    # Every file of the tarball's share/ goes under the prefix, the desktop entry with the
-    # absolute path of the binary, so the menu entry works even when prefix/bin is not on the
+    # Every file of the tarball's share/ goes under the prefix, the desktop entries with the
+    # absolute path of the binary, so the menu entries work even when prefix/bin is not on the
     # session's PATH.
     local files=()
     install -Dm755 "$src/bin/$name" "$prefix/bin/$name"
     files+=("$prefix/bin/$name")
     local rel
     while IFS= read -r rel; do
-        if [[ $rel == applications/$app_id.desktop ]]; then
+        if [[ $rel == *.desktop ]]; then
+            # KDE ignores the menus of a home that are not executable.
+            local mode=644
+            [[ $rel != kio/servicemenus/* ]] || mode=755
             sed "s|^Exec=$name|Exec=$prefix/bin/$name|" "$src/share/$rel" |
-                install -Dm644 /dev/stdin "$prefix/share/$rel"
+                install -Dm"$mode" /dev/stdin "$prefix/share/$rel"
         else
             install -Dm644 "$src/share/$rel" "$prefix/share/$rel"
         fi
