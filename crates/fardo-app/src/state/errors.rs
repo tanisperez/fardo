@@ -15,6 +15,7 @@ pub fn message(error: &Error) -> String {
         },
         Error::NotAnArchive => t!("error.not_an_archive").into_owned(),
         Error::Unsupported(what) => t!("error.unsupported", what = what.as_str()).into_owned(),
+        Error::Outside => t!("error.outside").into_owned(),
         Error::PasswordNeeded => t!("error.password_needed").into_owned(),
         Error::WrongPassword => t!("error.wrong_password").into_owned(),
         Error::Damaged(_) => t!("error.damaged").into_owned(),

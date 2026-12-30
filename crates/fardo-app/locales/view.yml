@@ -955,6 +955,11 @@ _version: 2
   es: "Usa algo que Fardo no conoce: %{what}."
   gl: "Usa algo que Fardo non coñece: %{what}."
   it: "Usa qualcosa che Fardo non conosce: %{what}."
+"error.outside":
+  en: "It points out of the destination folder, and Fardo does not extract it."
+  es: "Apunta fuera de la carpeta de destino, y Fardo no lo extrae."
+  gl: "Apunta fóra do cartafol de destino, e Fardo non o extrae."
+  it: "Punta fuori dalla cartella di destinazione, e Fardo non lo estrae."
 "error.password_needed":
   en: "It needs a password."
   es: "Necesita una contraseña."

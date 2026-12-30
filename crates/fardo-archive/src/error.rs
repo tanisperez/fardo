@@ -17,6 +17,9 @@ pub enum Error {
     /// The archive uses something Fardo cannot read.
     #[error("the archive uses something that is not supported: {0}")]
     Unsupported(String),
+    /// The entry would be written, or would point, out of the folder.
+    #[error("it leaves the folder where it is extracted")]
+    Outside,
     /// It needs a password.
     #[error("the archive needs a password")]
     PasswordNeeded,

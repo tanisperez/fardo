@@ -232,8 +232,7 @@ impl<'a> Extractor<'a> {
         let Some(Some(target)) = self.extraction.targets.get(index) else {
             return Ok(None);
         };
-        let parts = path::split(target)
-            .map_err(|_| Error::Unsupported("a path that leaves the folder".to_string()))?;
+        let parts = path::split(target).map_err(|_| Error::Outside)?;
         let mut path = self.extraction.folder.to_path_buf();
         for (at, part) in parts.iter().enumerate() {
             if cfg!(windows) {
@@ -530,9 +529,7 @@ impl<'a> Extractor<'a> {
             .and_then(|path| path::split(path).ok())
             .is_some_and(|parts| path::link_stays_inside(&parts, target));
         if !inside {
-            return Err(Error::Unsupported(
-                "a link that leaves the folder".to_string(),
-            ));
+            return Err(Error::Outside);
         }
         let Some(path) = self.place(index)? else {
             return Ok(());

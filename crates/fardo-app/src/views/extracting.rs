@@ -287,7 +287,7 @@ impl AppView {
     ) {
         let (broken, others): (Vec<_>, Vec<_>) = failed
             .iter()
-            .partition(|failed| matches!(failed.error, Error::Damaged(_) | Error::Unsupported(_)));
+            .partition(|failed| matches!(failed.error, Error::Damaged(_)));
         if let Some(session) = self.session_mut() {
             session.set_damaged(broken.iter().map(|failed| failed.entry));
         }
@@ -432,6 +432,7 @@ pub(super) fn kind(error: &Error) -> &'static str {
         Error::Io(_) => "the disk",
         Error::NotAnArchive => "not an archive",
         Error::Unsupported(_) => "not supported",
+        Error::Outside => "it leaves the folder",
         Error::PasswordNeeded => "it needs a password",
         Error::WrongPassword => "wrong password",
         Error::Damaged(_) => "damaged",

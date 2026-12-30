@@ -107,6 +107,7 @@ fn the_links_of_a_rar_stay_inside() {
         .map(|failed| archive.listing().entries[failed.entry].path.as_str())
         .collect();
     assert_eq!(names, ["a/abs.txt"]);
+    assert!(matches!(extracted.failed[0].error, Error::Outside));
     let read = |path: &str| fs::read_to_string(out.path().join(path)).unwrap();
     assert_eq!(read("b/hard.txt"), "target\n");
     assert_eq!(read("b/copy.txt"), "target\n");
