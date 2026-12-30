@@ -1,6 +1,7 @@
 //! The compression of a whole stream: what goes around a TAR, or alone.
 
 use std::io::{self, Read, Write};
+use std::sync::atomic::{AtomicU32, Ordering};
 
 use fardo_core::{Filter, Level};
 use lzma_rust2::{XzOptions, XzReader, XzWriterMt};
@@ -15,9 +16,26 @@ pub(crate) fn lzma_threads(dictionary: u32) -> u32 {
     threads().min(room)
 }
 
+/// How many threads somebody chose, or zero.
+static CHOSEN: AtomicU32 = AtomicU32::new(0);
+
+/// Sets how many threads every task uses. `None` is all of them but one, so that the computer
+/// still answers.
+pub fn set_threads(count: Option<u32>) {
+    CHOSEN.store(count.unwrap_or(0), Ordering::Relaxed);
+}
+
 /// How many threads the computer runs at once.
-pub(crate) fn threads() -> u32 {
+pub fn available_threads() -> u32 {
     std::thread::available_parallelism().map_or(1, |count| count.get() as u32)
+}
+
+/// How many threads a task uses.
+pub(crate) fn threads() -> u32 {
+    match CHOSEN.load(Ordering::Relaxed) {
+        0 => available_threads().saturating_sub(1).max(1),
+        chosen => chosen.min(available_threads()),
+    }
 }
 
 /// The preset of LZMA2 for a level, for XZ and 7Z.

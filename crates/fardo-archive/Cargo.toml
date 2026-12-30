@@ -10,6 +10,7 @@ authors.workspace = true
 [dependencies]
 fardo-core = { path = "../fardo-core" }
 thiserror = { workspace = true }
+ignore = { workspace = true }
 log = { workspace = true }
 chrono = { workspace = true }
 zip = { workspace = true }

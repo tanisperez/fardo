@@ -124,6 +124,7 @@ pub fn extract(
         targets,
         folder,
         on_conflict,
+        keep_attributes: true,
         ask: &|_| Answer::Cancel,
     };
     fardo_archive::extract(archive, extraction, &Control::new())

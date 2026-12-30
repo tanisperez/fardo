@@ -8,7 +8,7 @@ use std::fs;
 use std::path::Path;
 
 use common::{contents, extract_all, noise, open, sample, tool};
-use fardo_archive::{Archive, Control, Error, Recipe, create, incoming, modify};
+use fardo_archive::{Archive, Control, Error, Recipe, Skip, create, incoming, modify};
 use fardo_core::tree::Update;
 use fardo_core::{ArchiveTree, Filter, Format, Level};
 use pretty_assertions::assert_eq;
@@ -72,7 +72,7 @@ fn every_change_is_written_and_the_rest_stays() {
         let obra = node(&tree, &archive, "Obra");
         tree.add(
             Some(planos),
-            vec![incoming(&extra, &Control::new()).unwrap()],
+            vec![incoming(&extra, Skip::default(), &Control::new()).unwrap()],
         );
         tree.rename(planos, "Dibujos").unwrap();
         tree.remove(&[node(&tree, &archive, "Obra/quitar.txt")]);
@@ -224,7 +224,7 @@ fn the_original_stays_when_it_does_not_finish() {
         // A file that is not there any more does not go in silence.
         tree.add(
             None,
-            vec![incoming(&folder.join("vacío.txt"), &Control::new()).unwrap()],
+            vec![incoming(&folder.join("vacío.txt"), Skip::default(), &Control::new()).unwrap()],
         );
         fs::rename(folder.join("vacío.txt"), folder.join("v")).unwrap();
         let saved = modify(&archive, &tree.plan(), Level::Normal, &Control::new());

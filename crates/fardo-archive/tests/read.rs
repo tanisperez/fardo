@@ -373,6 +373,7 @@ fn a_file_that_is_there_waits_for_an_answer() {
             targets: &targets,
             folder: folder.path(),
             on_conflict: OnConflict::Ask,
+            keep_attributes: true,
             ask: &ask,
         };
         let extracted = fardo_archive::extract(&archive, extraction, &Control::new());

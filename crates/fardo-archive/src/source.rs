@@ -2,9 +2,12 @@
 
 use std::fs::{self, File, Metadata};
 use std::path::{Path, PathBuf};
+use std::rc::Rc;
 
 use fardo_core::path;
 use fardo_core::tree::Incoming;
+use ignore::Match;
+use ignore::gitignore::Gitignore;
 
 use crate::error::Result;
 use crate::{Control, disk};
@@ -106,6 +109,72 @@ impl Scan {
     }
 }
 
+/// What is left out of the folders. What somebody chose by its name goes in whatever it is.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct Skip {
+    /// The files that the systems leave in the folders: `.DS_Store`, `Thumbs.db`, `desktop.ini`.
+    pub system: bool,
+    /// What the `.gitignore` of each folder says.
+    pub git: bool,
+}
+
+/// The files that Windows and macOS leave in the folders, in lower case.
+const SYSTEM_FILES: [&str; 3] = [".ds_store", "thumbs.db", "desktop.ini"];
+
+/// The `.gitignore` of a folder, and the ones above it.
+struct Rules {
+    here: Gitignore,
+    above: Option<Rc<Rules>>,
+}
+
+/// Whether some rules leave a path out. The closest ones win, as in Git.
+fn is_ignored(rules: Option<&Rc<Rules>>, path: &Path, folder: bool) -> bool {
+    let mut rules = rules;
+    while let Some(rule) = rules {
+        match rule.here.matched(path, folder) {
+            Match::None => rules = rule.above.as_ref(),
+            Match::Ignore(_) => return true,
+            Match::Whitelist(_) => return false,
+        }
+    }
+    false
+}
+
+impl Skip {
+    /// What a folder has and goes in, with the rules for what is inside of it.
+    fn children(
+        self,
+        folder: &Path,
+        rules: Option<Rc<Rules>>,
+    ) -> Result<(Vec<PathBuf>, Option<Rc<Rules>>)> {
+        let mut paths = children(folder)?;
+        if self.system {
+            paths.retain(|path| {
+                let name = name_of(path).to_lowercase();
+                !SYSTEM_FILES.contains(&name.as_str())
+            });
+        }
+        let mut rules = rules;
+        if self.git {
+            let file = folder.join(".gitignore");
+            if file.is_file() {
+                // A line that is wrong is left out, and the others count.
+                rules = Some(Rc::new(Rules {
+                    here: Gitignore::new(&file).0,
+                    above: rules,
+                }));
+            }
+            if rules.is_some() {
+                paths.retain(|path| {
+                    let folder = fs::symlink_metadata(path).is_ok_and(|found| found.is_dir());
+                    !is_ignored(rules.as_ref(), path, folder)
+                });
+            }
+        }
+        Ok((paths, rules))
+    }
+}
+
 /// The names of what a folder has, in order. An archive made twice of the same folder is the same.
 pub(crate) fn children(folder: &Path) -> Result<Vec<PathBuf>> {
     let mut paths: Vec<PathBuf> = fs::read_dir(folder)?
@@ -125,7 +194,12 @@ fn name_of(path: &Path) -> String {
 
 /// Finds everything there is in some files and folders. `except` is the archive that is being made,
 /// that can be inside of them. What cannot be read is skipped, and said.
-pub(crate) fn scan(sources: &[PathBuf], except: &[&Path], control: &Control) -> Result<Scan> {
+pub(crate) fn scan(
+    sources: &[PathBuf],
+    except: &[&Path],
+    skip: Skip,
+    control: &Control,
+) -> Result<Scan> {
     let mut scan = Scan::default();
     let mut names: Vec<String> = Vec::new();
     for source in sources {
@@ -134,8 +208,8 @@ pub(crate) fn scan(sources: &[PathBuf], except: &[&Path], control: &Control) -> 
             names.iter().any(|taken| taken == name)
         });
         names.push(name.clone());
-        let mut pending = vec![(name, source.clone())];
-        while let Some((path, source)) = pending.pop() {
+        let mut pending = vec![(name, source.clone(), None)];
+        while let Some((path, source, rules)) = pending.pop() {
             control.check()?;
             if except.contains(&source.as_path()) {
                 continue;
@@ -149,13 +223,13 @@ pub(crate) fn scan(sources: &[PathBuf], except: &[&Path], control: &Control) -> 
             };
             match item.kind {
                 DiskKind::Folder => {
-                    let Ok(children) = children(&source) else {
+                    let Ok((children, rules)) = skip.children(&source, rules) else {
                         scan.skipped.push(source);
                         continue;
                     };
                     let inside = children.into_iter().rev().map(|child| {
                         let path = format!("{}/{}", item.path, name_of(&child));
-                        (path, child)
+                        (path, child, rules.clone())
                     });
                     pending.extend(inside);
                 }
@@ -173,9 +247,9 @@ pub(crate) fn scan(sources: &[PathBuf], except: &[&Path], control: &Control) -> 
 
 /// A file or a folder with everything it has, ready to be added to a tree. It stops when somebody
 /// cancels.
-pub fn incoming(source: &Path, control: &Control) -> Result<Incoming> {
+pub fn incoming(source: &Path, skip: Skip, control: &Control) -> Result<Incoming> {
     // The folders wait here for what they have, from the one outside to the one inside.
-    let mut open: Vec<(Incoming, Vec<PathBuf>)> = Vec::new();
+    let mut open: Vec<(Incoming, Vec<PathBuf>, Option<Rc<Rules>>)> = Vec::new();
     let mut next = Some(source.to_path_buf());
     loop {
         control.check()?;
@@ -195,9 +269,10 @@ pub fn incoming(source: &Path, control: &Control) -> Result<Incoming> {
                     children: Vec::new(),
                 };
                 if item.folder {
-                    let mut inside = children(&path)?;
+                    let above = open.last().and_then(|(_, _, rules)| rules.clone());
+                    let (mut inside, rules) = skip.children(&path, above)?;
                     inside.reverse();
-                    open.push((item, inside));
+                    open.push((item, inside, rules));
                     None
                 } else {
                     Some(item)
@@ -212,17 +287,17 @@ pub fn incoming(source: &Path, control: &Control) -> Result<Incoming> {
                 }
                 return Err(std::io::Error::from(std::io::ErrorKind::NotFound).into());
             }
-            Some((folder, inside)) => {
+            Some((folder, inside, _)) => {
                 folder.children.extend(done);
                 next = inside.pop();
             }
         }
         if next.is_none()
-            && let Some((folder, _)) = open.pop()
+            && let Some((folder, ..)) = open.pop()
         {
             match open.last_mut() {
                 None => return Ok(folder),
-                Some((above, _)) => above.children.push(folder),
+                Some((above, ..)) => above.children.push(folder),
             }
         }
     }
@@ -240,19 +315,21 @@ pub struct Measured {
 }
 
 /// Counts what there is in a file or a folder, without following the links.
-pub fn measure(source: &Path, control: &Control) -> Result<Measured> {
+pub fn measure(source: &Path, skip: Skip, control: &Control) -> Result<Measured> {
     let mut measured = Measured {
         folder: fs::symlink_metadata(source)?.is_dir(),
         ..Measured::default()
     };
-    let mut pending = vec![source.to_path_buf()];
-    while let Some(path) = pending.pop() {
+    let mut pending = vec![(source.to_path_buf(), None)];
+    while let Some((path, rules)) = pending.pop() {
         control.check()?;
         let Ok(metadata) = fs::symlink_metadata(&path) else {
             continue;
         };
         if metadata.is_dir() {
-            pending.extend(children(&path).unwrap_or_default());
+            if let Ok((children, rules)) = skip.children(&path, rules) {
+                pending.extend(children.into_iter().map(|child| (child, rules.clone())));
+            }
         } else {
             measured.files += 1;
             measured.size += if metadata.is_file() {
@@ -286,7 +363,13 @@ mod tests {
         let folder = sample(root.path());
         let control = Control::new();
         let except = folder.join("index.html");
-        let scan = scan(&[folder.clone(), folder.clone()], &[&except], &control).unwrap();
+        let scan = scan(
+            &[folder.clone(), folder.clone()],
+            &[&except],
+            Skip::default(),
+            &control,
+        )
+        .unwrap();
         let paths: Vec<_> = scan.items.iter().map(|item| item.path.as_str()).collect();
         assert_eq!(
             paths,
@@ -302,7 +385,7 @@ mod tests {
             ]
         );
         assert_eq!(
-            measure(&folder, &control).unwrap(),
+            measure(&folder, Skip::default(), &control).unwrap(),
             Measured {
                 folder: true,
                 files: 2,
@@ -316,14 +399,61 @@ mod tests {
         let root = tempfile::tempdir().unwrap();
         let folder = sample(root.path());
         let control = Control::new();
-        let site = incoming(&folder, &control).unwrap();
+        let site = incoming(&folder, Skip::default(), &control).unwrap();
         assert_eq!((site.name.as_str(), site.children.len()), ("site", 2));
         let img = &site.children[0];
         assert_eq!((img.name.as_str(), img.children.len()), ("img", 2));
         assert_eq!(img.children[0].size, 10);
         assert!(img.children[1].folder);
-        let file = incoming(&folder.join("index.html"), &control).unwrap();
+        let file = incoming(&folder.join("index.html"), Skip::default(), &control).unwrap();
         assert_eq!((file.folder, file.size), (false, 5));
-        assert!(incoming(&root.path().join("missing"), &control).is_err());
+        assert!(incoming(&root.path().join("missing"), Skip::default(), &control).is_err());
+    }
+
+    #[test]
+    fn what_nobody_wants_stays_out() {
+        let root = tempfile::tempdir().unwrap();
+        let folder = sample(root.path());
+        fs::write(folder.join("img/Thumbs.db"), "x").unwrap();
+        fs::write(folder.join(".gitignore"), "*.png\nempty/\n").unwrap();
+        fs::create_dir(folder.join("keep")).unwrap();
+        fs::write(folder.join("keep/.gitignore"), "!b.png\n").unwrap();
+        fs::write(folder.join("keep/b.png"), "b").unwrap();
+        let control = Control::new();
+        let found = |skip| {
+            let scan = scan(std::slice::from_ref(&folder), &[], skip, &control).unwrap();
+            let files = scan.items.iter().map(|item| item.path.clone());
+            let files: Vec<_> = files.collect();
+            let measured = measure(&folder, skip, &control).unwrap();
+            assert_eq!(measured.files as usize, scan.files());
+            let whole = incoming(&folder, skip, &control).unwrap();
+            fn count(item: &Incoming) -> usize {
+                1 + item.children.iter().map(count).sum::<usize>()
+            }
+            assert_eq!(count(&whole), scan.items.len());
+            files
+        };
+        assert_eq!(found(Skip::default()).len(), 10);
+        let system = Skip {
+            system: true,
+            git: false,
+        };
+        assert!(!found(system).contains(&"site/img/Thumbs.db".to_string()));
+        let git = Skip {
+            system: true,
+            git: true,
+        };
+        assert_eq!(
+            found(git),
+            [
+                "site",
+                "site/.gitignore",
+                "site/img",
+                "site/index.html",
+                "site/keep",
+                "site/keep/.gitignore",
+                "site/keep/b.png",
+            ]
+        );
     }
 }

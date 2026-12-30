@@ -16,6 +16,7 @@ mod source;
 mod write;
 
 pub use archive::{Archive, every_target, is_archive};
+pub use codec::{available_threads, set_threads};
 pub use control::{Control, Progress};
 pub use create::{Created, Recipe, convert, create};
 pub use disk::{Room, room};
@@ -25,4 +26,4 @@ pub use extract::{
 };
 pub use modify::modify;
 pub use parts::MAX_PARTS;
-pub use source::{Measured, incoming, measure};
+pub use source::{Measured, Skip, incoming, measure};

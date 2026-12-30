@@ -68,6 +68,8 @@ pub struct Extraction<'a> {
     pub folder: &'a Path,
     /// What to do with what is already there.
     pub on_conflict: OnConflict,
+    /// Whether the files keep the dates and the permissions they have in the archive.
+    pub keep_attributes: bool,
     /// Asks a person, and waits.
     pub ask: &'a (dyn Fn(Conflict) -> Answer + Sync),
 }
@@ -132,6 +134,7 @@ pub fn extract_one(
         targets: &targets,
         folder,
         on_conflict: OnConflict::Replace,
+        keep_attributes: true,
         ask: &|_| Answer::Cancel,
     };
     let mut extracted = extract(archive, extraction, control)?;
@@ -380,7 +383,10 @@ impl<'a> Extractor<'a> {
     /// Gives a whole file its name, its date and its permissions.
     fn keep(&mut self, writing: Writing) -> Result<()> {
         let entry = self.entry(writing.entry);
-        let (modified, mode) = (entry.modified, entry.mode);
+        let (modified, mode) = match self.extraction.keep_attributes {
+            true => (entry.modified, entry.mode),
+            false => (None, None),
+        };
         let written = writing.unfinished.as_ref().unwrap_or(&writing.path);
         if let Some(mode) = mode {
             set_mode(written, mode);
@@ -413,6 +419,9 @@ impl<'a> Extractor<'a> {
         self.make_links()?;
         // From the deepest one: a date changes when something is made inside.
         for index in (0..self.listing.entries.len()).rev() {
+            if !self.extraction.keep_attributes {
+                break;
+            }
             if self.entry(index).kind != EntryKind::Folder {
                 continue;
             }

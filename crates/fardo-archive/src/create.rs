@@ -10,7 +10,7 @@ use crate::control::Measure;
 use crate::error::{Error, Result};
 use crate::extract::{self, Answer, Extraction, OnConflict};
 use crate::parts::{PartsWriter, find_parts, part_path};
-use crate::source::{DiskItem, scan};
+use crate::source::{DiskItem, Skip, scan};
 use crate::{Archive, Control, codec, write};
 
 /// How a new archive is made.
@@ -26,6 +26,8 @@ pub struct Recipe {
     pub hide_names: bool,
     /// The size of each part when it is split.
     pub part_size: Option<u64>,
+    /// What is left out of the folders.
+    pub skip: Skip,
 }
 
 impl Recipe {
@@ -37,6 +39,7 @@ impl Recipe {
             password: None,
             hide_names: false,
             part_size: None,
+            skip: Skip::default(),
         }
     }
 }
@@ -75,7 +78,7 @@ pub fn create(
     let mut except = vec![target.to_path_buf()];
     except.extend(find_parts(&part_path(target, 1)).unwrap_or_default());
     let except: Vec<&Path> = except.iter().map(PathBuf::as_path).collect();
-    let mut scanned = scan(sources, &except, control)?;
+    let mut scanned = scan(sources, &except, recipe.skip, control)?;
     let mut created = Created {
         files: scanned.files(),
         original_size: scanned.size(),
@@ -135,12 +138,18 @@ pub fn convert(
             targets: &targets,
             folder: &folder.0,
             on_conflict: OnConflict::Replace,
+            keep_attributes: true,
             ask: &|_| Answer::Cancel,
         },
         control,
     )?;
     let sources = crate::source::children(&folder.0)?;
-    let created = create(&sources, target, recipe, replace, control)?;
+    // Everything that was in the archive goes on.
+    let recipe = Recipe {
+        skip: Skip::default(),
+        ..recipe.clone()
+    };
+    let created = create(&sources, target, &recipe, replace, control)?;
     Ok((created, extracted.failed))
 }
 
