@@ -1,0 +1,36 @@
+title: Extract
+description: Extracting an archive or a part of it, the options, and what happens when a file already exists.
+---
+<h1>Extract</h1>
+<p class="lead"><kbd>Ctrl</kbd> <kbd>E</kbd> extracts what is selected, or everything when nothing is.</p>
+
+
+<h2>Where</h2>
+<p><strong>Extract to</strong> has the folder of the archive, the last ones and any other. <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>E</kbd> asks for the folder first.</p>
+
+<h2 id="own-folder">A folder of its own</h2>
+<p>An archive with several things loose gets a folder with its name, so they do not mix with the others. One that already has everything in a folder does not get another. The button beside the folder has this and the rest of the options, and <a href="settings.html#extract">the settings</a> keep them.</p>
+
+<h2 id="conflicts">A file already exists</h2>
+<p>Fardo asks, with the size and the date of both:</p>
+<div class="table"><table>
+    <thead><tr><th>Answer</th><th>What it does</th></tr></thead>
+    <tbody>
+        <tr><td><strong>Skip</strong></td><td>Leaves the one that is there.</td></tr>
+        <tr><td><strong>Replace</strong></td><td>Puts the one of the archive in its place.</td></tr>
+        <tr><td><strong>Keep both</strong></td><td>The new one gets a number: <code>report (2).pdf</code>.</td></tr>
+    </tbody>
+</table></div>
+<p><strong>Do the same with the other conflicts</strong> answers for all of them.</p>
+
+<h2>The progress</h2>
+<p>The bar tells how much is left and how fast it goes. The task can be paused or stopped. When it stops, the file that was half done is deleted and the others stay.</p>
+
+<h2>No room in the disk</h2>
+<p>Fardo counts what the archive will take before it starts. If it does not fit, the bar says how much is missing.</p>
+
+<h2 id="damaged">A damaged archive</h2>
+<p>The files that are right are extracted, and the window says how many could not be. A damaged file is never left on the disk.</p>
+
+<h2 id="parts">An archive in parts</h2>
+<p>Any of its parts opens all of them (<code>.part1.rar</code>, <code>.7z.001</code>). They have to be in the same folder: if one is missing, Fardo says which.</p>

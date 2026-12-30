@@ -1,0 +1,36 @@
+title: Troubleshooting
+description: What to do when an archive does not open, is damaged or cannot be changed, or Fardo does not start.
+---
+<h1>Troubleshooting</h1>
+<p class="lead">Most problems leave a trace in the <a href="command-line.html#log-file">log file</a>. This shows more detail:</p>
+
+```shell
+$ FARDO_LOG=debug fardo
+```
+
+<h2>It says that it is not an archive</h2>
+<p>The bytes of the file are not the ones of any <a href="formats.html">format</a> that Fardo knows, whatever its name says. A download that was cut, or a web page saved with the name of the archive, are the usual reasons.</p>
+
+<h2>It is damaged</h2>
+<p>Downloading it again is the first thing to try. If not, Fardo <a href="extracting.html#damaged">extracts what is right</a>. A zip that lost its end has no list of files, and does not open.</p>
+
+<h2>The password is right and it does not take it</h2>
+<p>The capital letters count, and so do the accents: the program that made the archive may have written them in another way.</p>
+
+<h2>The names have strange letters</h2>
+<p>Old zip files do not say how their names are written. Fardo tries the usual ways.</p>
+
+<h2>It cannot be changed</h2>
+<p>See <a href="changing.html#read-only">what cannot be changed</a>.</p>
+
+<h2>The archive is not saved</h2>
+<p>The notice says why, and the changes are still there. The usual reasons are the permissions, no space left, or that another application changed the archive.</p>
+
+<h2>Extract here is not in the menu</h2>
+<p>Only Dolphin and the Explorer have it. See <a href="file-managers.html">File managers</a>.</p>
+
+<h2>Fardo does not start on Linux</h2>
+<p>It needs a Wayland or X11 session and a graphics driver with Vulkan. Running <code>fardo</code> from a terminal shows the error.</p>
+
+<h2>Reporting a problem</h2>
+<p>With an issue on <a href="https://github.com/tanisperez/fardo/issues">GitHub</a> that has the system, the version (<code>fardo --version</code>) and the end of the log file.</p>

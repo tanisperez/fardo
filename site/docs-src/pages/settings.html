@@ -1,0 +1,67 @@
+title: Settings
+description: Every setting of Fardo, its default, and the settings.toml file.
+---
+<h1>Settings</h1>
+<p class="lead"><kbd>Ctrl</kbd> <kbd>,</kbd> opens the settings. Every change applies at once and is saved to <code>settings.toml</code>. <strong>Reset</strong> restores the defaults.</p>
+
+<div class="shot">
+    <img class="light" src="../img/settings-light.webp" width="1860" height="1185" loading="lazy"
+        alt="The settings to extract: where, what to do when a file already exists, and the rest of the options.">
+    <img class="dark" src="../img/settings-dark.webp" width="1860" height="1185" loading="lazy"
+        alt="The settings to extract: where, what to do when a file already exists, and the rest of the options.">
+</div>
+
+<h2 id="appearance">Appearance</h2>
+<div class="table"><table>
+    <thead><tr><th>Setting</th><th>Default</th><th>What it does</th><th>Key in the file</th></tr></thead>
+    <tbody>
+        <tr><td>Mode</td><td>System</td><td>Light, dark, or the one of the system.</td><td><code>theme</code>: <code>system</code>, <code>light</code>, <code>dark</code></td></tr>
+        <tr><td>Color theme</td><td>Graphite</td><td>Blue Moon, Indigo or Graphite.</td><td><code>color_theme</code>: <code>blue_moon</code>, <code>indigo</code>, <code>graphite</code></td></tr>
+        <tr><td>Language</td><td>Automatic</td><td>English, Spanish, Galician or Italian.</td><td><code>language</code>: <code>auto</code>, <code>en</code>, <code>es</code>, <code>gl</code>, <code>it</code></td></tr>
+        <tr><td>Font</td><td>Geist</td><td>Any font of the system.</td><td><code>ui_font</code></td></tr>
+        <tr><td>Font size</td><td>13</td><td>From 11 to 16.</td><td><code>ui_font_size</code></td></tr>
+        <tr><td>Rounded corners in the window</td><td>On</td><td>Linux only.</td><td><code>rounded_corners</code></td></tr>
+    </tbody>
+</table></div>
+
+<h2 id="extract">Extract</h2>
+<div class="table"><table>
+    <thead><tr><th>Setting</th><th>Default</th><th>What it does</th><th>Key in the file</th></tr></thead>
+    <tbody>
+        <tr><td>Where to extract</td><td>Beside the archive</td><td>Also the last folder that was used, or always the same one.</td><td><code>extract_in</code>: <code>beside</code>, <code>last</code>, <code>fixed</code>, with <code>extract_folder</code></td></tr>
+        <tr><td>When a file already exists</td><td>Ask</td><td><a href="extracting.html#conflicts">What to do</a> without asking.</td><td><code>on_conflict</code>: <code>ask</code>, <code>skip</code>, <code>replace</code>, <code>keep-both</code></td></tr>
+        <tr><td>Make a folder when it needs one</td><td>On</td><td><a href="extracting.html#own-folder">A folder</a> for the archives with several things loose.</td><td><code>own_folder</code></td></tr>
+        <tr><td>Open the folder at the end</td><td>On</td><td>In the file manager.</td><td><code>open_folder</code></td></tr>
+        <tr><td>Move the archive to the trash at the end</td><td>Off</td><td>Only when everything was extracted without errors.</td><td><code>trash</code></td></tr>
+        <tr><td>Keep permissions and dates</td><td>On</td><td>The ones that the archive has.</td><td><code>keep_attributes</code></td></tr>
+        <tr><td>Warn when it grows too much</td><td>On</td><td><a href="safety.html#growth">Asks</a> before extracting it.</td><td><code>warn_growth</code></td></tr>
+    </tbody>
+</table></div>
+
+<h2 id="compress">Compress</h2>
+<div class="table"><table>
+    <thead><tr><th>Setting</th><th>Default</th><th>What it does</th><th>Key in the file</th></tr></thead>
+    <tbody>
+        <tr><td>Format to start with</td><td>zip</td><td>The one of a new archive.</td><td><code>format</code>: <code>zip</code>, <code>7z</code>, <code>tar.zst</code>, <code>tar.gz</code>, <code>tar.xz</code>, <code>tar.bz2</code>, <code>tar</code></td></tr>
+        <tr><td>Compression</td><td>Normal</td><td>Also for what is added to an archive.</td><td><code>level</code>: <code>fastest</code>, <code>fast</code>, <code>normal</code>, <code>high</code>, <code>maximum</code></td></tr>
+        <tr><td>Where to save</td><td>Beside the files</td><td>Or the last folder that was used.</td><td><code>create_in</code>: <code>beside</code>, <code>last</code></td></tr>
+        <tr><td>Leave out the files of the system</td><td>On</td><td><code>.DS_Store</code>, <code>Thumbs.db</code> and <code>desktop.ini</code>.</td><td><code>skip_system</code></td></tr>
+        <tr><td>Leave out what Git ignores</td><td>Off</td><td>What the <code>.gitignore</code> of each folder says.</td><td><code>skip_git</code></td></tr>
+        <tr><td>Cores</td><td>Automatic</td><td>How many work at once. Automatic is all of them but one.</td><td><code>threads</code>, <code>0</code> is automatic</td></tr>
+    </tbody>
+</table></div>
+
+<h2 id="formats">Formats</h2>
+<p>What Fardo can do with <a href="formats.html">each format</a>, and whether it opens the ones of the system. This is not in the file: the system keeps it.</p>
+
+<h2 id="about">About</h2>
+<p>The version and, in the copies that <a href="installation.html#updates">update themselves</a>, the check for a new one (<code>check_updates</code>, on).</p>
+
+<h2>Only in the file</h2>
+<div class="table"><table>
+    <thead><tr><th>Key</th><th>What it does</th></tr></thead>
+    <tbody>
+        <tr><td><code>log_level</code></td><td>How much goes to the <a href="command-line.html#log-file">log file</a>: <code>off</code>, <code>error</code>, <code>warn</code>, <code>info</code> (the default), <code>debug</code> or <code>trace</code>.</td></tr>
+    </tbody>
+</table></div>
+<p>A wrong value counts as its default, and the rest of the file is still read.</p>

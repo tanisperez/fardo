@@ -1,0 +1,21 @@
+# Fardo
+
+> Fardo is a light, native, open source archive manager for Linux and Windows. It opens, extracts, makes and changes zip, 7z and tar archives, and extracts rar, iso, cab, deb and rpm. It adds, renames and removes files of an archive, encrypts with AES-256, splits in parts, and blocks the files that try to leave the destination folder. No account, no telemetry.
+
+Fardo is written in Rust on gpui, the GPU accelerated UI framework of the Zed editor. The command is `fardo`. There is no version for macOS.
+
+## Website
+
+- [Home](https://fardo.tanis.codes/): features and screenshots.
+- [Download](https://fardo.tanis.codes/install.html): the Linux install script and binary, and the Windows installer and portable zip.
+
+## Documentation
+
+$docs
+
+## Project
+
+- [Source code on GitHub](https://github.com/tanisperez/fardo): the README covers building from source.
+- [Releases](https://github.com/tanisperez/fardo/releases): every download, with SHA-256 checksums.
+- [Issues](https://github.com/tanisperez/fardo/issues): bug reports and feature requests.
+- [Architecture](https://github.com/tanisperez/fardo/blob/main/docs/architecture.md): the crates, and how an archive is read and changed.

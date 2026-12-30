@@ -1,0 +1,27 @@
+title: Archives from strangers
+description: What Fardo checks in an archive before it writes anything on the disk.
+---
+<h1>Archives from strangers</h1>
+<p class="lead">An archive can lie about what it has. Fardo checks what it says before writing anything.</p>
+
+<div class="shot">
+    <img class="light" src="../img/blocked-light.webp" width="1860" height="1185" loading="lazy"
+        alt="An archive with a file that tries to leave the destination folder, marked as blocked.">
+    <img class="dark" src="../img/blocked-dark.webp" width="1860" height="1185" loading="lazy"
+        alt="An archive with a file that tries to leave the destination folder, marked as blocked.">
+</div>
+
+<h2 id="blocked">Files that try to leave the folder</h2>
+<p>A file called <code>../../.bashrc</code> would be written out of the folder you chose. Fardo shows it with the label <strong>Blocked</strong> and does not extract it. The same goes for the links that point outside.</p>
+
+<h2 id="growth">Archives that fill the disk</h2>
+<p>An archive of 10 MB can take 10 GB once extracted. When an archive would take more than 100 times its size, and more than 1 GB, Fardo asks first. <a href="settings.html#extract">A setting</a> turns it off.</p>
+
+<h2>Programs</h2>
+<p>Fardo does not start a program from inside an archive. Once extracted, the system decides.</p>
+
+<h2>Names that Windows does not allow</h2>
+<p>A file called <code>a:b.txt</code> or <code>CON</code> gets a name that can be written there.</p>
+
+<h2>What it does not do</h2>
+<p>Fardo is not an antivirus. It does not look for malware in the files.</p>

@@ -1,0 +1,13 @@
+{
+    "name": "Fardo",
+    "short_name": "Fardo",
+    "description": "A light, native, open source archive manager for Linux and Windows.",
+    "start_url": "/",
+    "display": "browser",
+    "icons": [
+        { "src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+        { "src": "/img/logo.svg", "sizes": "any", "type": "image/svg+xml" }
+    ],
+    "theme_color": "#a12a72",
+    "background_color": "#fcfcfd"
+}

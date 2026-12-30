@@ -1,0 +1,34 @@
+title: Look inside
+description: The files of an archive, the search, the quick look and the test of its checksums.
+---
+<h1>Look inside</h1>
+<p class="lead">Fardo shows what an archive has without extracting it.</p>
+
+<div class="shot">
+    <img class="light" src="../img/look-light.webp" width="1860" height="1185" loading="lazy"
+        alt="The quick look of a text file inside a zip.">
+    <img class="dark" src="../img/look-dark.webp" width="1860" height="1185" loading="lazy"
+        alt="The quick look of a text file inside a zip.">
+</div>
+
+<h2>The table</h2>
+<p>Each row has the size of the file, what it takes compressed, what that saves, and its date. A folder counts everything it has. A click on a header sorts by it.</p>
+<p>A 7z and a tar compress many files together, so there is no compressed size for each one.</p>
+
+<h2>Find</h2>
+<p><kbd>Ctrl</kbd> <kbd>F</kbd> finds a name in the whole archive. <kbd>Esc</kbd> goes back to the folders.</p>
+
+<h2>Quick look</h2>
+<p><kbd>Space</kbd> shows the selected file: texts and images. Of a long text, only its start.</p>
+
+<h2 id="open">Open a file</h2>
+<p><kbd>Enter</kbd>, or two clicks, opens a file in its application, from a private copy. If it is changed there, Fardo offers to <a href="changing.html#edited">put it back in the archive</a>. An archive inside another one opens in a new window. The programs are not started: they have to be extracted first.</p>
+
+<h2>Copy</h2>
+<p><kbd>Ctrl</kbd> <kbd>C</kbd> copies the selected files, to paste them in any folder.</p>
+
+<h2>Properties</h2>
+<p><kbd>Alt</kbd> <kbd>Enter</kbd> shows the path, the permissions and the checksum of a file, and whether it has a password.</p>
+
+<h2 id="test">Test</h2>
+<p><strong>Test</strong>, or <kbd>Ctrl</kbd> <kbd>T</kbd>, reads the whole archive and compares each file with its checksum, without writing anything. The damaged ones get a label.</p>

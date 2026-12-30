@@ -1,0 +1,40 @@
+title: Make an archive
+description: Making a zip, a 7z or a tar: the format, the compression, the parts and what stays out.
+---
+<h1>Make an archive</h1>
+<p class="lead"><kbd>Ctrl</kbd> <kbd>N</kbd> starts one, or dropping files that are not archives on the empty window.</p>
+
+<div class="shot">
+    <img class="light" src="../img/create-light.webp" width="1860" height="1185" loading="lazy"
+        alt="A new archive: the files that go in it, and beside them the format, the compression, the password and the parts.">
+    <img class="dark" src="../img/create-dark.webp" width="1860" height="1185" loading="lazy"
+        alt="A new archive: the files that go in it, and beside them the format, the compression, the password and the parts.">
+</div>
+
+<h2>What goes in</h2>
+<p><strong>Add files</strong>, <strong>Add a folder</strong>, or dropping them. <code>.DS_Store</code>, <code>Thumbs.db</code> and <code>desktop.ini</code> stay out. <a href="settings.html#compress">A setting</a> also leaves out what each <code>.gitignore</code> says.</p>
+
+<h2>Which format</h2>
+<div class="table"><table>
+    <thead><tr><th>Format</th><th>When</th></tr></thead>
+    <tbody>
+        <tr><td>zip</td><td>For somebody else: it opens in any computer.</td></tr>
+        <tr><td>7z</td><td>When the size matters most.</td></tr>
+        <tr><td>tar.zst</td><td>When the time matters most.</td></tr>
+        <tr><td>tar.gz</td><td>The usual one in Linux.</td></tr>
+        <tr><td>tar.xz, tar.bz2, tar</td><td>Under <strong>More formats</strong>.</td></tr>
+    </tbody>
+</table></div>
+<p>The tar ones keep the links and the permissions of Linux. See <a href="formats.html">Formats</a>.</p>
+
+<h2>Compression</h2>
+<p>Five levels, from the fastest to the smallest. Photos, videos and other archives are already compressed: with them a higher level only takes longer.</p>
+
+<h2>Password</h2>
+<p>For zip and 7z. See <a href="passwords.html">Passwords</a>.</p>
+
+<h2 id="split">In parts</h2>
+<p>Parts of 25 MB, 100 MB, 700 MB or 4 GB, the largest file of a FAT32 disk. They end in <code>.001</code>, <code>.002</code>… All of them are needed to open the archive.</p>
+
+<h2>At the end</h2>
+<p>The new archive opens in the same window. What could not be read is not in it, and the bar says so.</p>

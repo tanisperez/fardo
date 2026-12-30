@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fardo, a light archive manager for Linux and Windows</title>
+    <meta name="description" content="Fardo is a light, native, open source archive manager for Linux and Windows. It opens, extracts, makes and changes zip, 7z and tar archives, and extracts rar, iso, cab, deb and rpm.">
+    <meta name="author" content="Estanislao Pérez Nartallo">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#fcfcfd" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#15161a" media="(prefers-color-scheme: dark)">
+    <link rel="canonical" href="https://fardo.tanis.codes/">
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="img/icon-512.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Fardo">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Fardo, a light archive manager for Linux and Windows">
+    <meta property="og:description" content="Fardo is a light, native, open source archive manager for Linux and Windows. It opens, extracts, makes and changes zip, 7z and tar archives, and extracts rar, iso, cab, deb and rpm.">
+    <meta property="og:url" content="https://fardo.tanis.codes/">
+    <meta property="og:image" content="https://fardo.tanis.codes/img/og.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The Fardo window with the files of a zip: their size, what they take compressed and what is saved.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Fardo, a light archive manager for Linux and Windows">
+    <meta name="twitter:description" content="Fardo is a light, native, open source archive manager for Linux and Windows. It opens, extracts, makes and changes zip, 7z and tar archives, and extracts rar, iso, cab, deb and rpm.">
+    <meta name="twitter:image" content="https://fardo.tanis.codes/img/og.png">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Fardo",
+        "description": "A light, native archive manager for Linux and Windows: zip, 7z, tar, rar and more, with passwords, a search, a quick look and changes. No accounts, no telemetry.",
+        "url": "https://fardo.tanis.codes/",
+        "downloadUrl": "https://fardo.tanis.codes/install.html",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Linux, Windows",
+        "image": "https://fardo.tanis.codes/img/og.png",
+        "screenshot": "https://fardo.tanis.codes/img/hero-light.webp",
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@type": "Person", "name": "Estanislao Pérez Nartallo", "url": "https://tanis.codes" },
+        "sameAs": ["https://github.com/tanisperez/fardo"]
+    }
+    </script>
+    <link rel="preload" href="fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/Geist-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/theme.js"></script>
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap">
+            <a class="brand" href="./">
+                <img src="img/logo.svg" alt="" width="28" height="28">
+                Fardo
+            </a>
+            <nav class="nav" aria-label="Main">
+                <a class="nav-wide" href="./#features">Features</a>
+                <a href="install.html">Download</a>
+                <a href="docs/">Docs</a>
+                <a class="nav-github" href="https://github.com/tanisperez/fardo" aria-label="Fardo on GitHub">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+                    <span>GitHub</span>
+                </a>
+                <button class="theme-toggle" type="button" aria-label="Dark theme" title="Switch between light and dark">
+                    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="hero">
+            <div class="wrap">
+                <span class="eyebrow"><span class="pill">Open source</span> Free for everyone, Apache-2.0</span>
+                <h1>Every archive, <span class="accent">in the open</span></h1>
+                <p class="lead">Fardo is a native archive manager for Linux and Windows. See what an archive has, take out what you need, change it, or pack your own.</p>
+                <div class="actions">
+                    <a class="btn btn-primary" href="install.html">Download Fardo</a>
+                    <a class="btn btn-secondary" href="https://github.com/tanisperez/fardo">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+                        View on GitHub
+                    </a>
+                </div>
+                <p class="platforms"><span data-version hidden><a href="https://github.com/tanisperez/fardo/releases/latest">Version …</a> · </span>For Linux and Windows</p>
+
+                <div class="hero-shot">
+                    <div class="shot">
+                        <img class="light" src="img/hero-light.webp" width="1860" height="1185" fetchpriority="high"
+                            alt="The Fardo window with the files of a zip: their size, what they take compressed and what is saved.">
+                        <img class="dark" src="img/hero-dark.webp" width="1860" height="1185" fetchpriority="high"
+                            alt="The Fardo window with the files of a zip: their size, what they take compressed and what is saved.">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="highlights" aria-label="Highlights">
+            <div class="wrap">
+                <ul>
+                    <li><strong>Native, not a browser</strong><span>Written in Rust on gpui, the GPU accelerated UI framework behind the Zed editor.</span></li>
+                    <li><strong>The formats you meet</strong><span>Archives in zip, 7z, tar, rar, iso and more. Each file is checked when it comes out.</span></li>
+                    <li><strong>Careful with strangers</strong><span>Nothing lands out of the folder you choose, and what would fill the disk asks first.</span></li>
+                    <li><strong>Yours to keep</strong><span>Open source under Apache-2.0. No account, no telemetry, your files stay on your computer.</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section" id="features">
+            <div class="wrap">
+                <div class="section-head">
+                    <span class="kicker">Features</span>
+                    <h2>Look first, extract later</h2>
+                    <p>An archive is a folder with a lid. Fardo takes the lid off.</p>
+                </div>
+
+                <div class="features">
+                    <article class="feature">
+                        <div class="copy">
+                            <h3>Pack it your way</h3>
+                            <div class="text">
+                                <p>Drop some files and folders, choose the format and press Compress. Each format says what it is good at.</p>
+                                <ul class="checks">
+                                    <li>Into zip, 7z, tar.zst, tar.gz, tar.xz, tar.bz2 and tar</li>
+                                    <li>AES-256 passwords, and 7z hides the names too</li>
+                                    <li>Split in parts of the size you need</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="shot">
+                            <img class="light" src="img/create-light.webp" width="1860" height="1185" loading="lazy"
+                                alt="A new archive: the files that go in it, and beside them the format, the compression, the password and the parts.">
+                            <img class="dark" src="img/create-dark.webp" width="1860" height="1185" loading="lazy"
+                                alt="A new archive: the files that go in it, and beside them the format, the compression, the password and the parts.">
+                        </div>
+                    </article>
+
+                    <article class="feature">
+                        <div class="copy">
+                            <h3>Change it without unpacking</h3>
+                            <div class="text">
+                                <p>Add files, rename them with <kbd>F2</kbd> or take them out with <kbd>Delete</kbd>. Nothing changes in the archive until you save it, and <kbd>Ctrl</kbd> <kbd>Z</kbd> goes back.</p>
+                                <ul class="checks">
+                                    <li>What is new, renamed or going away has its label</li>
+                                    <li>What stays the same in a zip is not compressed again</li>
+                                    <li>Edit a file in its application, and put it back with a click</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="shot">
+                            <img class="light" src="img/changes-light.webp" width="1860" height="1185" loading="lazy"
+                                alt="A zip with changes that are not saved: a new folder, a renamed file and another one that will be removed.">
+                            <img class="dark" src="img/changes-dark.webp" width="1860" height="1185" loading="lazy"
+                                alt="A zip with changes that are not saved: a new folder, a renamed file and another one that will be removed.">
+                        </div>
+                    </article>
+
+                    <article class="feature">
+                        <div class="copy">
+                            <h3>A look inside</h3>
+                            <div class="text">
+                                <p><kbd>Space</kbd> shows a text or an image without extracting anything. <kbd>Ctrl</kbd> <kbd>F</kbd> finds a name among thousands.</p>
+                                <ul class="checks">
+                                    <li>The size of each folder, and what it takes compressed</li>
+                                    <li>Copy a file and paste it in any folder</li>
+                                    <li>Test the checksum of every file</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="shot">
+                            <img class="light" src="img/look-light.webp" width="1860" height="1185" loading="lazy"
+                                alt="The quick look of a text file inside a zip.">
+                            <img class="dark" src="img/look-dark.webp" width="1860" height="1185" loading="lazy"
+                                alt="The quick look of a text file inside a zip.">
+                        </div>
+                    </article>
+
+                    <article class="feature">
+                        <div class="copy">
+                            <h3>It does not trust an archive</h3>
+                            <div class="text">
+                                <p>An archive can say that a file goes to your startup folder, or be made to fill the disk. Fardo shows it, and does not follow.</p>
+                                <ul class="checks">
+                                    <li>Files that try to leave the folder are blocked</li>
+                                    <li>Without room on the disk, nothing starts</li>
+                                    <li>A damaged archive still gives the files that are right</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="shot">
+                            <img class="light" src="img/blocked-light.webp" width="1860" height="1185" loading="lazy"
+                                alt="An archive with a file that tries to leave the destination folder, marked as blocked.">
+                            <img class="dark" src="img/blocked-dark.webp" width="1860" height="1185" loading="lazy"
+                                alt="An archive with a file that tries to leave the destination folder, marked as blocked.">
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-alt" id="more">
+            <div class="wrap">
+                <div class="section-head">
+                    <span class="kicker">And more</span>
+                    <h2>The details that matter every day</h2>
+                </div>
+                <ul class="grid">
+                    <li class="card">
+                        <span class="badge">Extract here</span>
+                        <h3>From the file manager</h3>
+                        <p>In the menus of Dolphin and of the Explorer, with a small window that tells how it goes.</p>
+                    </li>
+                    <li class="card">
+                        <span class="badge">rar</span>
+                        <h3>Closed formats too</h3>
+                        <p>It opens rar 4 and 5, with password and in parts, iso, cab, deb and rpm. And a button to turn them into a 7z.</p>
+                    </li>
+                    <li class="card">
+                        <span class="badge">Folder</span>
+                        <h3>No mess</h3>
+                        <p>An archive with many loose files gets a folder of its own. One with a single folder does not get another.</p>
+                    </li>
+                    <li class="card">
+                        <span class="badge">Terminal</span>
+                        <h3>From the command line</h3>
+                        <p><code>fardo -x photos.zip</code> extracts it, and <code>fardo --as 7z photos</code> packs it.</p>
+                    </li>
+                    <li class="card">
+                        <span class="badge">Pause</span>
+                        <h3>Big ones can wait</h3>
+                        <p>Every task tells how much is left, and it can be paused or stopped. What is half done is deleted.</p>
+                    </li>
+                    <li class="card">
+                        <span class="badge">Ctrl ,</span>
+                        <h3>Three themes</h3>
+                        <p>Graphite, Blue Moon and Indigo, light and dark. In English, Spanish, Galician and Italian.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="wrap">
+                <div class="cta-box">
+                    <img src="img/logo.svg" alt="" width="64" height="64">
+                    <h2>Give Fardo a try</h2>
+                    <p>Free and open source, for Linux and Windows. No account needed, just download it and open an archive.</p>
+                    <div class="actions">
+                        <a class="btn btn-primary" href="install.html">Download Fardo</a>
+                        <a class="btn btn-secondary" href="docs/">Read the docs</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <span>Fardo is open source under the Apache License 2.0.</span>
+            <nav aria-label="Footer">
+                <a href="https://github.com/tanisperez/fardo">GitHub</a>
+                <a href="https://github.com/tanisperez/fardo/releases">Releases</a>
+                <a href="https://github.com/tanisperez/fardo/issues">Report an issue</a>
+                <a href="https://tanis.codes">tanis.codes</a>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>

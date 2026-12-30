@@ -1,0 +1,31 @@
+title: Formats
+description: The formats that Fardo opens, and what each one can do.
+---
+<h1>Formats</h1>
+<p class="lead">What Fardo can do with each format. The bytes of the file say which one it is, not its name.</p>
+
+<div class="table"><table>
+    <thead><tr><th>Format</th><th>Extract</th><th>Make</th><th>Change</th><th>Password</th></tr></thead>
+    <tbody>
+        <tr><td>zip</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>7z</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes, and hides the names</td></tr>
+        <tr><td>tar.gz, tar.xz, tar.zst, tar.bz2</td><td>Yes</td><td>Yes</td><td>Yes, compressing it again</td><td>No</td></tr>
+        <tr><td>tar</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+        <tr><td>rar 4 and 5</td><td>Yes</td><td>No</td><td>No</td><td>Yes, to open it</td></tr>
+        <tr><td>iso</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
+        <tr><td>cab</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
+        <tr><td>deb, rpm</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
+        <tr><td>gz, xz, zst and bz2 of one file</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
+    </tbody>
+</table></div>
+
+<h2>Notes</h2>
+<ul>
+    <li><strong>rar</strong>: the format is closed, and only its own program can make one.</li>
+    <li><strong>iso</strong>: it opens with the names of Joliet or Rock Ridge. A disc that only has UDF does not open.</li>
+    <li><strong>deb</strong> and <strong>rpm</strong>: they show the files that they install. Fardo does not install them.</li>
+    <li><strong>zip</strong>: it opens the methods of the other programs too: Deflate64, BZIP2, LZMA, PPMd and Zstandard.</li>
+</ul>
+
+<h2>Not yet</h2>
+<p>The 7z that extract themselves (<code>.exe</code>), the zip split in <code>.z01</code>, and <code>.lzma</code>, <code>.lz4</code> and <code>.Z</code>.</p>

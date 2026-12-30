@@ -1,0 +1,38 @@
+title: Change an archive
+description: Adding, renaming and removing files of an archive, and what saving does.
+---
+<h1>Change an archive</h1>
+<p class="lead">Files can be added, renamed and removed without extracting the archive. Nothing changes in it until it is saved.</p>
+
+<div class="shot">
+    <img class="light" src="../img/changes-light.webp" width="1860" height="1185" loading="lazy"
+        alt="A zip with changes that are not saved: a new folder, a renamed file and another one that will be removed.">
+    <img class="dark" src="../img/changes-dark.webp" width="1860" height="1185" loading="lazy"
+        alt="A zip with changes that are not saved: a new folder, a renamed file and another one that will be removed.">
+</div>
+
+<h2>The changes</h2>
+<div class="table"><table>
+    <thead><tr><th>Change</th><th>How</th></tr></thead>
+    <tbody>
+        <tr><td>Add</td><td><strong>Add</strong>, dropping files on the window, or <kbd>Ctrl</kbd> <kbd>V</kbd> with files that were copied. They go to the selected folder.</td></tr>
+        <tr><td>New folder</td><td><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>N</kbd></td></tr>
+        <tr><td>Rename</td><td><kbd>F2</kbd></td></tr>
+        <tr><td>Remove</td><td><kbd>Delete</kbd>. Until it is saved, the same key puts it back.</td></tr>
+        <tr><td>Undo</td><td><kbd>Ctrl</kbd> <kbd>Z</kbd></td></tr>
+    </tbody>
+</table></div>
+<p>Each file that changes has its label, and the bar counts them.</p>
+
+<h2 id="save">Save</h2>
+<p><kbd>Ctrl</kbd> <kbd>S</kbd> writes a new archive beside the old one, and then gives it its name. If anything fails, the old one is as it was. <strong>Discard</strong> forgets the changes. Closing the window with changes asks first.</p>
+<p>A zip copies what stays the same, without compressing it again. A 7z only compresses again the blocks that lose a file. A tar.gz and the like are compressed again from the start, and take longer.</p>
+
+<h2 id="edited">A file that was edited outside</h2>
+<p>A <a href="viewing.html#open">file opened from the archive</a> is a copy. When it changes, a notice offers to update it in the archive, as one more change to save.</p>
+
+<h2 id="read-only">What cannot be changed</h2>
+<p>The rar, iso, cab, deb and rpm files, the archives in parts, and the ones that are cut. <strong>Convert to 7z</strong> makes another archive with the same files, which can.</p>
+
+<h2>Another application changed it</h2>
+<p>Then nothing is saved over it. The notice offers to open it again.</p>
