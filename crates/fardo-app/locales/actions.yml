@@ -1,0 +1,202 @@
+# The names of what can be done. Rules and glossary: docs/i18n.md
+_version: 2
+"action.open":
+  en: "Open"
+  es: "Abrir"
+  gl: "Abrir"
+  it: "Apri"
+"action.new":
+  en: "New"
+  es: "Nuevo"
+  gl: "Novo"
+  it: "Nuovo"
+"action.open_archive":
+  en: "Open an archive"
+  es: "Abrir un archivo"
+  gl: "Abrir un arquivo"
+  it: "Apri un archivio"
+"action.new_archive":
+  en: "New archive"
+  es: "Archivo nuevo"
+  gl: "Arquivo novo"
+  it: "Nuovo archivio"
+"action.add":
+  en: "Add"
+  es: "Añadir"
+  gl: "Engadir"
+  it: "Aggiungi"
+"action.add_files":
+  en: "Add files"
+  es: "Añadir archivos"
+  gl: "Engadir ficheiros"
+  it: "Aggiungi file"
+"action.add_folder":
+  en: "Add a folder"
+  es: "Añadir carpeta"
+  gl: "Engadir cartafol"
+  it: "Aggiungi una cartella"
+"action.test":
+  en: "Test"
+  es: "Comprobar"
+  gl: "Comprobar"
+  it: "Verifica"
+"action.cancel":
+  en: "Cancel"
+  es: "Cancelar"
+  gl: "Cancelar"
+  it: "Annulla"
+"action.close":
+  en: "Close"
+  es: "Cerrar"
+  gl: "Pechar"
+  it: "Chiudi"
+"action.continue":
+  en: "Continue"
+  es: "Continuar"
+  gl: "Continuar"
+  it: "Continua"
+"action.compress":
+  en: "Compress"
+  es: "Comprimir"
+  gl: "Comprimir"
+  it: "Comprimi"
+"action.extract":
+  en: "Extract"
+  es: "Extraer"
+  gl: "Extraer"
+  it: "Estrai"
+"action.extract_all":
+  en: "Extract all"
+  es: "Extraer todo"
+  gl: "Extraer todo"
+  it: "Estrai tutto"
+"action.extract_files.one":
+  en: "Extract %{count} file"
+  es: "Extraer %{count} archivo"
+  gl: "Extraer %{count} ficheiro"
+  it: "Estrai %{count} file"
+"action.extract_files.other":
+  en: "Extract %{count} files"
+  es: "Extraer %{count} archivos"
+  gl: "Extraer %{count} ficheiros"
+  it: "Estrai %{count} file"
+"action.extract_others":
+  en: "Extract the other %{count}"
+  es: "Extraer los otros %{count}"
+  gl: "Extraer os outros %{count}"
+  it: "Estrai gli altri %{count}"
+"action.extract_to":
+  en: "Extract to…"
+  es: "Extraer en…"
+  gl: "Extraer en…"
+  it: "Estrai in…"
+"action.copy":
+  en: "Copy"
+  es: "Copiar"
+  gl: "Copiar"
+  it: "Copia"
+"action.paste":
+  en: "Paste"
+  es: "Pegar"
+  gl: "Pegar"
+  it: "Incolla"
+"action.find":
+  en: "Find"
+  es: "Buscar"
+  gl: "Buscar"
+  it: "Cerca"
+"action.quick_look":
+  en: "Quick look"
+  es: "Vista rápida"
+  gl: "Vista rápida"
+  it: "Anteprima"
+"action.new_folder":
+  en: "New folder"
+  es: "Nueva carpeta"
+  gl: "Novo cartafol"
+  it: "Nuova cartella"
+"action.rename":
+  en: "Rename"
+  es: "Renombrar"
+  gl: "Renomear"
+  it: "Rinomina"
+"action.remove":
+  en: "Remove from the archive"
+  es: "Quitar del archivo"
+  gl: "Quitar do arquivo"
+  it: "Rimuovi dall'archivio"
+"action.remove_item":
+  en: "Take it out"
+  es: "Quitar"
+  gl: "Quitar"
+  it: "Togli"
+"action.put_back":
+  en: "Keep in the archive"
+  es: "Dejar en el archivo"
+  gl: "Deixar no arquivo"
+  it: "Lascia nell'archivio"
+"action.properties":
+  en: "Properties"
+  es: "Propiedades"
+  gl: "Propiedades"
+  it: "Proprietà"
+"action.select_all":
+  en: "Select all"
+  es: "Seleccionar todo"
+  gl: "Seleccionar todo"
+  it: "Seleziona tutto"
+"action.shortcuts":
+  en: "Keyboard shortcuts"
+  es: "Atajos de teclado"
+  gl: "Atallos de teclado"
+  it: "Scorciatoie da tastiera"
+"action.save":
+  en: "Save"
+  es: "Guardar"
+  gl: "Gardar"
+  it: "Salva"
+"action.undo":
+  en: "Undo"
+  es: "Deshacer"
+  gl: "Desfacer"
+  it: "Annulla la modifica"
+"action.discard":
+  en: "Discard"
+  es: "Descartar"
+  gl: "Descartar"
+  it: "Scarta"
+"action.open_folder":
+  en: "Open the folder"
+  es: "Abrir carpeta"
+  gl: "Abrir cartafol"
+  it: "Apri la cartella"
+"shortcuts.archive":
+  en: "The archive"
+  es: "El archivo"
+  gl: "O arquivo"
+  it: "L'archivio"
+"shortcuts.items":
+  en: "What it has"
+  es: "Lo que contiene"
+  gl: "O que contén"
+  it: "Il contenuto"
+"shortcuts.change":
+  en: "Changing it"
+  es: "Cambiarlo"
+  gl: "Cambialo"
+  it: "Modificarlo"
+"shortcuts.in":
+  en: "Open a folder"
+  es: "Abrir una carpeta"
+  gl: "Abrir un cartafol"
+  it: "Apri una cartella"
+"shortcuts.out":
+  en: "Close a folder, or go to the one outside"
+  es: "Cerrar una carpeta o ir a la de fuera"
+  gl: "Pechar un cartafol ou ir ao de fóra"
+  it: "Chiudi una cartella o vai a quella esterna"
+"search.placeholder":
+  en: "Find in the archive"
+  es: "Buscar en el archivo"
+  gl: "Buscar no arquivo"
+  it: "Cerca nell'archivio"

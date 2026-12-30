@@ -1,0 +1,317 @@
+# The Settings modal. Rules and glossary: docs/i18n.md
+_version: 2
+"settings.title":
+  en: "Settings"
+  es: "Configuración"
+  gl: "Configuración"
+  it: "Impostazioni"
+"settings.category.appearance":
+  en: "Appearance"
+  es: "Apariencia"
+  gl: "Aparencia"
+  it: "Aspetto"
+"settings.category.extract":
+  en: "Extract"
+  es: "Extraer"
+  gl: "Extraer"
+  it: "Estrazione"
+"settings.category.compress":
+  en: "Compress"
+  es: "Comprimir"
+  gl: "Comprimir"
+  it: "Compressione"
+"settings.category.formats":
+  en: "Formats"
+  es: "Formatos"
+  gl: "Formatos"
+  it: "Formati"
+"settings.category.shortcuts":
+  en: "Shortcuts"
+  es: "Atajos"
+  gl: "Atallos"
+  it: "Scorciatoie"
+"settings.category.about":
+  en: "About"
+  es: "Acerca de"
+  gl: "Acerca de"
+  it: "Informazioni"
+"settings.reset":
+  en: "Reset"
+  es: "Restablecer"
+  gl: "Restablecer"
+  it: "Ripristina"
+"settings.open_file":
+  en: "Open the file"
+  es: "Abrir el archivo"
+  gl: "Abrir o ficheiro"
+  it: "Apri il file"
+"settings.automatic":
+  en: "Automatic"
+  es: "Automático"
+  gl: "Automático"
+  it: "Automatico"
+"settings.choose":
+  en: "Choose"
+  es: "Elegir"
+  gl: "Elixir"
+  it: "Scegli"
+"settings.mode":
+  en: "Mode"
+  es: "Modo"
+  gl: "Modo"
+  it: "Modalità"
+"settings.color_theme":
+  en: "Color theme"
+  es: "Tema de color"
+  gl: "Tema de cor"
+  it: "Tema di colore"
+"settings.language":
+  en: "Language"
+  es: "Idioma"
+  gl: "Idioma"
+  it: "Lingua"
+"settings.language_detail":
+  en: "Automatic follows the system."
+  es: "Automático sigue el del sistema."
+  gl: "Automático segue o do sistema."
+  it: "Automatico segue quella del sistema."
+"settings.font":
+  en: "Font"
+  es: "Fuente"
+  gl: "Fonte"
+  it: "Carattere"
+"settings.font_bundled":
+  en: "%{name} (included)"
+  es: "%{name} (incluida)"
+  gl: "%{name} (incluída)"
+  it: "%{name} (incluso)"
+"settings.font_size":
+  en: "Font size"
+  es: "Tamaño de la fuente"
+  gl: "Tamaño da fonte"
+  it: "Dimensione del carattere"
+"settings.rounded_corners":
+  en: "Rounded corners in the window"
+  es: "Esquinas redondeadas en la ventana"
+  gl: "Esquinas redondeadas na xanela"
+  it: "Angoli arrotondati nella finestra"
+"settings.see_shortcuts":
+  en: "See them"
+  es: "Verlos"
+  gl: "Velos"
+  it: "Vedile"
+"settings.shortcuts_detail":
+  en: "The keys of the list work while no field is being written."
+  es: "Las teclas de la lista funcionan mientras no se escribe en un campo."
+  gl: "As teclas da lista funcionan mentres non se escribe nun campo."
+  it: "I tasti dell'elenco funzionano quando non si scrive in un campo."
+"settings.extract_in":
+  en: "Where to extract"
+  es: "Dónde extraer"
+  gl: "Onde extraer"
+  it: "Dove estrarre"
+"settings.extract_in.beside":
+  en: "Beside the archive"
+  es: "Junto al archivo"
+  gl: "Xunto ao arquivo"
+  it: "Accanto all'archivio"
+"settings.extract_in.last":
+  en: "The last one"
+  es: "La última"
+  gl: "A última"
+  it: "L'ultima"
+"settings.extract_in.fixed":
+  en: "A fixed one"
+  es: "Una fija"
+  gl: "Unha fixa"
+  it: "Una fissa"
+"settings.extract_folder":
+  en: "Folder"
+  es: "Carpeta"
+  gl: "Cartafol"
+  it: "Cartella"
+"settings.no_folder":
+  en: "None yet: beside the archive."
+  es: "Ninguna todavía: junto al archivo."
+  gl: "Ningún aínda: xunto ao arquivo."
+  it: "Ancora nessuna: accanto all'archivio."
+"settings.on_conflict":
+  en: "When a file already exists"
+  es: "Si un archivo ya existe"
+  gl: "Se un ficheiro xa existe"
+  it: "Se un file esiste già"
+"settings.own_folder":
+  en: "Make a folder when it needs one"
+  es: "Crear una carpeta si hace falta"
+  gl: "Crear un cartafol se fai falta"
+  it: "Crea una cartella se serve"
+"settings.own_folder_detail":
+  en: "Only when the archive has several things loose."
+  es: "Solo cuando el archivo trae varios elementos sueltos."
+  gl: "Só cando o arquivo trae varios elementos soltos."
+  it: "Solo quando l'archivio contiene vari elementi sciolti."
+"settings.open_folder":
+  en: "Open the folder at the end"
+  es: "Abrir la carpeta al terminar"
+  gl: "Abrir o cartafol ao rematar"
+  it: "Apri la cartella alla fine"
+"settings.open_folder_detail":
+  en: "It shows it in the file manager."
+  es: "La muestra en el explorador de archivos."
+  gl: "Amósao no explorador de ficheiros."
+  it: "La mostra nel gestore di file."
+"settings.trash":
+  en: "Move the archive to the trash at the end"
+  es: "Mover el archivo a la papelera al terminar"
+  gl: "Mover o arquivo ao lixo ao rematar"
+  it: "Sposta l'archivio nel cestino alla fine"
+"settings.trash_detail":
+  en: "Only when everything was extracted without errors."
+  es: "Solo si todo se ha extraído sin errores."
+  gl: "Só se todo se extraeu sen erros."
+  it: "Solo se tutto è stato estratto senza errori."
+"settings.keep_attributes":
+  en: "Keep permissions and dates"
+  es: "Conservar permisos y fechas"
+  gl: "Conservar permisos e datas"
+  it: "Conserva permessi e date"
+"settings.keep_attributes_detail":
+  en: "The ones that TAR, 7Z and the ZIP files made in Linux keep."
+  es: "Los que guardan los TAR, los 7Z y los ZIP hechos en Linux."
+  gl: "Os que gardan os TAR, os 7Z e os ZIP feitos en Linux."
+  it: "Quelli salvati nei TAR, nei 7Z e negli ZIP creati in Linux."
+"settings.warn_growth":
+  en: "Warn when it grows too much"
+  es: "Avisar si se expande demasiado"
+  gl: "Avisar se se expande demasiado"
+  it: "Avvisa se si espande troppo"
+"settings.warn_growth_detail":
+  en: "It asks before extracting an archive that takes more than 100 times its size."
+  es: "Pregunta antes de extraer un archivo que multiplica por más de 100 su tamaño."
+  gl: "Pregunta antes de extraer un arquivo que multiplica por máis de 100 o seu tamaño."
+  it: "Chiede prima di estrarre un archivio che occupa più di 100 volte la sua dimensione."
+"settings.format":
+  en: "Format to start with"
+  es: "Formato al empezar"
+  gl: "Formato ao comezar"
+  it: "Formato iniziale"
+"settings.level":
+  en: "Compression"
+  es: "Compresión"
+  gl: "Compresión"
+  it: "Compressione"
+"settings.level_detail":
+  en: "Also for what is added to an archive."
+  es: "También para lo que se añade a un archivo."
+  gl: "Tamén para o que se engade a un arquivo."
+  it: "Anche per ciò che si aggiunge a un archivio."
+"settings.create_in":
+  en: "Where to save"
+  es: "Dónde guardar"
+  gl: "Onde gardar"
+  it: "Dove salvare"
+"settings.create_in.beside":
+  en: "Beside the files"
+  es: "Junto a los originales"
+  gl: "Xunto aos orixinais"
+  it: "Accanto agli originali"
+"settings.skip_system":
+  en: "Leave out the files of the system"
+  es: "Dejar fuera los archivos del sistema"
+  gl: "Deixar fóra os ficheiros do sistema"
+  it: "Escludi i file di sistema"
+"settings.skip_system_detail":
+  en: ".DS_Store, Thumbs.db and desktop.ini."
+  es: ".DS_Store, Thumbs.db y desktop.ini."
+  gl: ".DS_Store, Thumbs.db e desktop.ini."
+  it: ".DS_Store, Thumbs.db e desktop.ini."
+"settings.skip_git":
+  en: "Leave out what Git ignores"
+  es: "Dejar fuera lo que ignora Git"
+  gl: "Deixar fóra o que ignora Git"
+  it: "Escludi ciò che Git ignora"
+"settings.skip_git_detail":
+  en: "What the .gitignore of each folder says."
+  es: "Lo que indique el .gitignore de cada carpeta."
+  gl: "O que indique o .gitignore de cada cartafol."
+  it: "Quello che indica il .gitignore di ogni cartella."
+"settings.threads":
+  en: "Cores"
+  es: "Núcleos"
+  gl: "Núcleos"
+  it: "Core"
+"settings.threads_detail":
+  en: "Automatic uses all of them but one, so the computer still answers."
+  es: "Automático usa todos menos uno, para que el equipo siga respondiendo."
+  gl: "Automático usa todos menos un, para que o equipo siga respondendo."
+  it: "Automatico li usa tutti tranne uno, così il computer continua a rispondere."
+"formats.format":
+  en: "Format"
+  es: "Formato"
+  gl: "Formato"
+  it: "Formato"
+"formats.extract":
+  en: "Extract"
+  es: "Extraer"
+  gl: "Extraer"
+  it: "Estrai"
+"formats.compress":
+  en: "Compress"
+  es: "Comprimir"
+  gl: "Comprimir"
+  it: "Comprimi"
+"formats.password":
+  en: "Password"
+  es: "Contraseña"
+  gl: "Contrasinal"
+  it: "Password"
+"formats.associate":
+  en: "Open here"
+  es: "Asociar"
+  gl: "Asociar"
+  it: "Associa"
+"formats.rar":
+  en: "RAR is a closed format: Fardo opens and extracts it, but nobody else can make one."
+  es: "RAR es un formato cerrado: Fardo lo abre y lo extrae, pero solo su programa puede crearlo."
+  gl: "RAR é un formato pechado: Fardo ábreo e extráeo, pero só o seu programa pode crealo."
+  it: "RAR è un formato chiuso: Fardo lo apre e lo estrae, ma solo il suo programma può crearlo."
+"formats.windows":
+  en: "Archives that open with Fardo"
+  es: "Archivos que se abren con Fardo"
+  gl: "Arquivos que se abren con Fardo"
+  it: "Archivi che si aprono con Fardo"
+"formats.windows_detail":
+  en: "Windows only lets you choose it in its own settings."
+  es: "Windows solo deja elegirlo en su propia configuración."
+  gl: "Windows só deixa elixilo na súa propia configuración."
+  it: "Windows permette di sceglierlo solo nelle sue impostazioni."
+"formats.windows_open":
+  en: "Open the settings of Windows"
+  es: "Abrir la configuración de Windows"
+  gl: "Abrir a configuración de Windows"
+  it: "Apri le impostazioni di Windows"
+"about.updates":
+  en: "Updates"
+  es: "Actualizaciones"
+  gl: "Actualizacións"
+  it: "Aggiornamenti"
+"about.check":
+  en: "Check when it opens"
+  es: "Comprobar al abrir"
+  gl: "Comprobar ao abrir"
+  it: "Controlla all'apertura"
+"about.look":
+  en: "Look for a new version"
+  es: "Buscar una versión nueva"
+  gl: "Buscar unha versión nova"
+  it: "Cerca una nuova versione"
+"about.check_now":
+  en: "Check now"
+  es: "Comprobar ahora"
+  gl: "Comprobar agora"
+  it: "Controlla ora"
+"about.detail":
+  en: "A light archive manager. Your files stay on your computer: on its own it only connects to GitHub, to look for a new version, and only in builds with the updater."
+  es: "Un gestor de archivos comprimidos ligero. Tus archivos se quedan en tu equipo: por su cuenta solo se conecta a GitHub para buscar una versión nueva, y solo en las compilaciones con el actualizador."
+  gl: "Un xestor de arquivos comprimidos lixeiro. Os teus ficheiros quedan no teu equipo: pola súa conta só se conecta a GitHub para buscar unha versión nova, e só nas compilacións co actualizador."
+  it: "Un gestore di archivi leggero. I tuoi file restano sul tuo computer: da solo si collega solo a GitHub, per cercare una nuova versione, e solo nelle build con l'aggiornamento."

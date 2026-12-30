@@ -1,0 +1,1022 @@
+# What the window says. Rules and glossary: docs/i18n.md
+_version: 2
+"number.percent":
+  en: "%{value}%"
+  es: "%{value} %"
+  gl: "%{value} %"
+  it: "%{value}%"
+"time.seconds_left.one":
+  en: "%{count} s left"
+  es: "queda %{count} s"
+  gl: "queda %{count} s"
+  it: "manca %{count} s"
+"time.seconds_left.other":
+  en: "%{count} s left"
+  es: "quedan %{count} s"
+  gl: "quedan %{count} s"
+  it: "mancano %{count} s"
+"time.minutes_left.one":
+  en: "%{count} min left"
+  es: "queda %{count} min"
+  gl: "queda %{count} min"
+  it: "manca %{count} min"
+"time.minutes_left.other":
+  en: "%{count} min left"
+  es: "quedan %{count} min"
+  gl: "quedan %{count} min"
+  it: "mancano %{count} min"
+"time.hours_left.one":
+  en: "%{count} h left"
+  es: "queda %{count} h"
+  gl: "queda %{count} h"
+  it: "manca %{count} h"
+"time.hours_left.other":
+  en: "%{count} h left"
+  es: "quedan %{count} h"
+  gl: "quedan %{count} h"
+  it: "mancano %{count} h"
+"date.months":
+  en: "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec"
+  es: "ene feb mar abr may jun jul ago sep oct nov dic"
+  gl: "xan feb mar abr mai xuñ xul ago set out nov dec"
+  it: "gen feb mar apr mag giu lug ago set ott nov dic"
+"date.today":
+  en: "Today, %{time}"
+  es: "Hoy, %{time}"
+  gl: "Hoxe, %{time}"
+  it: "Oggi, %{time}"
+"date.yesterday":
+  en: "Yesterday, %{time}"
+  es: "Ayer, %{time}"
+  gl: "Onte, %{time}"
+  it: "Ieri, %{time}"
+"count.files.one":
+  en: "%{count} file"
+  es: "%{count} archivo"
+  gl: "%{count} ficheiro"
+  it: "%{count} file"
+"count.files.other":
+  en: "%{count} files"
+  es: "%{count} archivos"
+  gl: "%{count} ficheiros"
+  it: "%{count} file"
+"count.folders.one":
+  en: "%{count} folder"
+  es: "%{count} carpeta"
+  gl: "%{count} cartafol"
+  it: "%{count} cartella"
+"count.folders.other":
+  en: "%{count} folders"
+  es: "%{count} carpetas"
+  gl: "%{count} cartafoles"
+  it: "%{count} cartelle"
+"list.and":
+  en: "%{first} and %{last}"
+  es: "%{first} y %{last}"
+  gl: "%{first} e %{last}"
+  it: "%{first} e %{last}"
+"summary.in_parts":
+  en: "%{format} in %{count} parts"
+  es: "%{format} en %{count} partes"
+  gl: "%{format} en %{count} partes"
+  it: "%{format} in %{count} parti"
+"summary.files_in_folders":
+  en: "%{files} in %{folders}"
+  es: "%{files} en %{folders}"
+  gl: "%{files} en %{folders}"
+  it: "%{files} in %{folders}"
+"summary.unsaved.one":
+  en: "%{count} change not saved"
+  es: "con %{count} cambio sin guardar"
+  gl: "con %{count} cambio sen gardar"
+  it: "%{count} modifica non salvata"
+"summary.unsaved.other":
+  en: "%{count} changes not saved"
+  es: "con %{count} cambios sin guardar"
+  gl: "con %{count} cambios sen gardar"
+  it: "%{count} modifiche non salvate"
+"summary.sizes":
+  en: "%{size}, which take %{packed} compressed"
+  es: "%{size}, que comprimidos ocupan %{packed}"
+  gl: "%{size}, que comprimidos ocupan %{packed}"
+  it: "%{size}, che compressi occupano %{packed}"
+"table.name":
+  en: "Name"
+  es: "Nombre"
+  gl: "Nome"
+  it: "Nome"
+"table.size":
+  en: "Size"
+  es: "Tamaño"
+  gl: "Tamaño"
+  it: "Dimensione"
+"table.packed":
+  en: "Compressed"
+  es: "Comprimido"
+  gl: "Comprimido"
+  it: "Compresso"
+"table.saving":
+  en: "Saving"
+  es: "Ahorro"
+  gl: "Aforro"
+  it: "Risparmio"
+"table.modified":
+  en: "Modified"
+  es: "Modificado"
+  gl: "Modificado"
+  it: "Modificato"
+"table.content":
+  en: "Contents"
+  es: "Contenido"
+  gl: "Contido"
+  it: "Contenuto"
+"table.empty":
+  en: "This archive is empty."
+  es: "Este archivo está vacío."
+  gl: "Este arquivo está baleiro."
+  it: "Questo archivio è vuoto."
+"table.not_found":
+  en: "Nothing has that name."
+  es: "Nada tiene ese nombre."
+  gl: "Nada ten ese nome."
+  it: "Niente ha quel nome."
+"tag.new":
+  en: "New"
+  es: "Nuevo"
+  gl: "Novo"
+  it: "Nuovo"
+"tag.updated":
+  en: "Updated"
+  es: "Actualizado"
+  gl: "Actualizado"
+  it: "Aggiornato"
+"tag.renamed":
+  en: "Renamed"
+  es: "Renombrado"
+  gl: "Renomeado"
+  it: "Rinominato"
+"tag.removed":
+  en: "Will be removed"
+  es: "Se quitará"
+  gl: "Quitarase"
+  it: "Sarà rimosso"
+"tag.damaged":
+  en: "Damaged"
+  es: "Dañado"
+  gl: "Danado"
+  it: "Danneggiato"
+"tag.blocked":
+  en: "Blocked"
+  es: "Bloqueado"
+  gl: "Bloqueado"
+  it: "Bloccato"
+"welcome.title":
+  en: "Drop here what you want to open or compress"
+  es: "Suelta aquí lo que quieras abrir o comprimir"
+  gl: "Solta aquí o que queiras abrir ou comprimir"
+  it: "Trascina qui quello che vuoi aprire o comprimere"
+"welcome.text":
+  en: "If it is an archive, Fardo opens it. If not, it prepares a new one with what you drop."
+  es: "Si es un archivo comprimido, Fardo lo abre. Si no, prepara uno nuevo con lo que sueltes."
+  gl: "Se é un arquivo comprimido, Fardo ábreo. Se non, prepara un novo co que soltes."
+  it: "Se è un archivio, Fardo lo apre. Altrimenti ne prepara uno nuovo con quello che trascini."
+"welcome.recent":
+  en: "Recent"
+  es: "Recientes"
+  gl: "Recentes"
+  it: "Recenti"
+"open.reading":
+  en: "Reading what it has…"
+  es: "Leyendo lo que contiene…"
+  gl: "Lendo o que contén…"
+  it: "Lettura del contenuto…"
+"open.failed":
+  en: "It cannot be opened"
+  es: "No se puede abrir"
+  gl: "Non se pode abrir"
+  it: "Impossibile aprirlo"
+"open.retry":
+  en: "Try again"
+  es: "Reintentar"
+  gl: "Tentar de novo"
+  it: "Riprova"
+"open.another":
+  en: "Open another one"
+  es: "Abrir otro"
+  gl: "Abrir outro"
+  it: "Aprine un altro"
+"open.folder":
+  en: "Choose a folder"
+  es: "Elegir una carpeta"
+  gl: "Elixir un cartafol"
+  it: "Scegli una cartella"
+"open.other_folder":
+  en: "Another folder…"
+  es: "Otra carpeta…"
+  gl: "Outro cartafol…"
+  it: "Un'altra cartella…"
+"open.program":
+  en: "Fardo does not start programs from an archive. Extract it first."
+  es: "Fardo no ejecuta programas desde un archivo comprimido. Extráelo antes."
+  gl: "Fardo non executa programas desde un arquivo comprimido. Extráeo antes."
+  it: "Fardo non avvia programmi da un archivio. Estrailo prima."
+"extract.in":
+  en: "Extract to"
+  es: "Extraer en"
+  gl: "Extraer en"
+  it: "Estrai in"
+"extract.options":
+  en: "Options"
+  es: "Opciones"
+  gl: "Opcións"
+  it: "Opzioni"
+"extract.trash":
+  en: "Move the %{format} to the trash"
+  es: "Mover el %{format} a la papelera"
+  gl: "Mover o %{format} ao lixo"
+  it: "Sposta il %{format} nel cestino"
+"extract.selected":
+  en: "%{size} selected"
+  es: "%{size} seleccionados"
+  gl: "%{size} seleccionados"
+  it: "%{size} selezionati"
+"extract.items.one":
+  en: "%{count} item"
+  es: "%{count} elemento"
+  gl: "%{count} elemento"
+  it: "%{count} elemento"
+"extract.items.other":
+  en: "%{count} items"
+  es: "%{count} elementos"
+  gl: "%{count} elementos"
+  it: "%{count} elementi"
+"extract.no_room":
+  en: "%{missing} short. %{disk} has %{free} left."
+  es: "Faltan %{missing}. Quedan %{free} en %{disk}."
+  gl: "Faltan %{missing}. Quedan %{free} en %{disk}."
+  it: "Mancano %{missing}. Restano %{free} su %{disk}."
+"on_conflict.ask":
+  en: "Ask"
+  es: "Preguntar"
+  gl: "Preguntar"
+  it: "Chiedi"
+"on_conflict.skip":
+  en: "Skip it"
+  es: "Omitirlo"
+  gl: "Omitilo"
+  it: "Salta"
+"on_conflict.replace":
+  en: "Replace it"
+  es: "Reemplazarlo"
+  gl: "Substituílo"
+  it: "Sostituisci"
+"on_conflict.keep_both":
+  en: "Keep both"
+  es: "Conservar ambos"
+  gl: "Conservar ambos"
+  it: "Conserva entrambi"
+"progress.extracting":
+  en: "Extracting to %{folder}"
+  es: "Extrayendo en %{folder}"
+  gl: "Extraendo en %{folder}"
+  it: "Estrazione in %{folder}"
+"progress.preparing":
+  en: "Preparing the files"
+  es: "Preparando los archivos"
+  gl: "Preparando os ficheiros"
+  it: "Preparazione dei file"
+"progress.compressing":
+  en: "Compressing"
+  es: "Comprimiendo"
+  gl: "Comprimindo"
+  it: "Compressione"
+"progress.saving":
+  en: "Saving %{name}. The original stays as it is until the end."
+  es: "Guardando %{name}. El original no se toca hasta el final."
+  gl: "Gardando %{name}. O orixinal non se toca ata o final."
+  it: "Salvataggio di %{name}. L'originale resta com'è fino alla fine."
+"progress.testing":
+  en: "Testing each file"
+  es: "Comprobando cada archivo"
+  gl: "Comprobando cada ficheiro"
+  it: "Verifica di ogni file"
+"progress.converting":
+  en: "Converting to 7Z"
+  es: "Convirtiendo a 7Z"
+  gl: "Convertendo a 7Z"
+  it: "Conversione in 7Z"
+"progress.asking":
+  en: "Waiting for what to do with %{name}"
+  es: "En pausa hasta decidir qué hacer con %{name}"
+  gl: "En pausa ata decidir que facer con %{name}"
+  it: "In attesa di sapere cosa fare con %{name}"
+"progress.done_of":
+  en: "%{done} of %{total}"
+  es: "%{done} de %{total}"
+  gl: "%{done} de %{total}"
+  it: "%{done} di %{total}"
+"progress.paused":
+  en: "paused"
+  es: "en pausa"
+  gl: "en pausa"
+  it: "in pausa"
+"progress.pause":
+  en: "Pause"
+  es: "Pausar"
+  gl: "Pausar"
+  it: "Pausa"
+"progress.resume":
+  en: "Resume"
+  es: "Continuar"
+  gl: "Continuar"
+  it: "Riprendi"
+"done.extracted.one":
+  en: "1 file extracted to %{folder}."
+  es: "1 archivo extraído en %{folder}."
+  gl: "1 ficheiro extraído en %{folder}."
+  it: "1 file estratto in %{folder}."
+"done.extracted.other":
+  en: "%{count} files extracted to %{folder}."
+  es: "%{count} archivos extraídos en %{folder}."
+  gl: "%{count} ficheiros extraídos en %{folder}."
+  it: "%{count} file estratti in %{folder}."
+"done.skipped.one":
+  en: "%{count} was already there."
+  es: "%{count} ya estaba."
+  gl: "%{count} xa estaba."
+  it: "%{count} c'era già."
+"done.skipped.other":
+  en: "%{count} were already there."
+  es: "%{count} ya estaban."
+  gl: "%{count} xa estaban."
+  it: "%{count} c'erano già."
+"done.failed.one":
+  en: "%{count} could not be extracted."
+  es: "%{count} no se ha podido extraer."
+  gl: "%{count} non se puido extraer."
+  it: "%{count} non è stato estratto."
+"done.failed.other":
+  en: "%{count} could not be extracted."
+  es: "%{count} no se han podido extraer."
+  gl: "%{count} non se puideron extraer."
+  it: "%{count} non sono stati estratti."
+"done.created":
+  en: "Created in %{folder}."
+  es: "Creado en %{folder}."
+  gl: "Creado en %{folder}."
+  it: "Creato in %{folder}."
+"done.saved":
+  en: "It takes %{size} less, %{share} saved."
+  es: "Ocupa %{size} menos, un %{share}."
+  gl: "Ocupa %{size} menos, un %{share}."
+  it: "Occupa %{size} in meno, il %{share}."
+"done.size":
+  en: "It takes %{size}."
+  es: "Ocupa %{size}."
+  gl: "Ocupa %{size}."
+  it: "Occupa %{size}."
+"done.left_out.one":
+  en: "%{count} file could not be read, and is not in the archive."
+  es: "%{count} archivo no se ha podido leer y no está dentro."
+  gl: "%{count} ficheiro non se puido ler e non está dentro."
+  it: "%{count} file non è stato letto e non è nell'archivio."
+"done.left_out.other":
+  en: "%{count} files could not be read, and are not in the archive."
+  es: "%{count} archivos no se han podido leer y no están dentro."
+  gl: "%{count} ficheiros non se puideron ler e non están dentro."
+  it: "%{count} file non sono stati letti e non sono nell'archivio."
+"done.again":
+  en: "Extract again"
+  es: "Volver a extraer"
+  gl: "Volver extraer"
+  it: "Estrai di nuovo"
+"notice.read_only":
+  en: "%{format} archives open and extract, but they cannot be changed."
+  es: "Los %{format} se abren y se extraen, pero no se pueden cambiar."
+  gl: "Os %{format} ábrense e extráense, pero non se poden cambiar."
+  it: "Gli archivi %{format} si aprono e si estraggono, ma non si possono modificare."
+"notice.read_only_parts":
+  en: "An archive in parts opens and extracts, but it cannot be changed."
+  es: "Un archivo en partes se abre y se extrae, pero no se puede cambiar."
+  gl: "Un arquivo en partes ábrese e extráese, pero non se pode cambiar."
+  it: "Un archivio in parti si apre e si estrae, ma non si può modificare."
+"notice.convert":
+  en: "Convert to 7Z"
+  es: "Convertir a 7Z"
+  gl: "Converter a 7Z"
+  it: "Converti in 7Z"
+"notice.damaged":
+  en: "The %{format} is damaged: %{damaged} of its %{files} cannot be read."
+  es: "El %{format} está dañado: de sus %{files}, no se pueden leer %{damaged}."
+  gl: "O %{format} está danado: dos seus %{files}, non se poden ler %{damaged}."
+  it: "Il %{format} è danneggiato: dei suoi %{files}, non se ne possono leggere %{damaged}."
+"notice.truncated":
+  en: "The %{format} ends before it should: something is missing."
+  es: "El %{format} termina antes de tiempo: falta una parte."
+  gl: "O %{format} remata antes de tempo: falta unha parte."
+  it: "Il %{format} finisce prima del previsto: manca una parte."
+"notice.blocked.one":
+  en: "%{count} file tries to leave the destination folder. Fardo will not extract it."
+  es: "%{count} archivo intenta guardarse fuera de la carpeta de destino. Fardo no lo extraerá."
+  gl: "%{count} ficheiro tenta gardarse fóra do cartafol de destino. Fardo non o extraerá."
+  it: "%{count} file cerca di uscire dalla cartella di destinazione. Fardo non lo estrarrà."
+"notice.blocked.other":
+  en: "%{count} files try to leave the destination folder. Fardo will not extract them."
+  es: "%{count} archivos intentan guardarse fuera de la carpeta de destino. Fardo no los extraerá."
+  gl: "%{count} ficheiros tentan gardarse fóra do cartafol de destino. Fardo non os extraerá."
+  it: "%{count} file cercano di uscire dalla cartella di destinazione. Fardo non li estrarrà."
+"notice.see_blocked":
+  en: "See which"
+  es: "Ver cuáles"
+  gl: "Ver cales"
+  it: "Vedi quali"
+"notice.tested.one":
+  en: "The file is right. Its checksum was tested."
+  es: "El archivo está bien. Se ha comprobado su suma de verificación."
+  gl: "O ficheiro está ben. Comprobouse a súa suma de verificación."
+  it: "Il file è integro. La sua somma di controllo è stata verificata."
+"notice.tested.other":
+  en: "The %{count} files are right. The checksum of each one was tested."
+  es: "Los %{count} archivos están bien. Se ha comprobado la suma de verificación de cada uno."
+  gl: "Os %{count} ficheiros están ben. Comprobouse a suma de verificación de cada un."
+  it: "I %{count} file sono integri. La somma di controllo di ognuno è stata verificata."
+"notice.saved.one":
+  en: "%{count} change saved."
+  es: "%{count} cambio guardado."
+  gl: "%{count} cambio gardado."
+  it: "%{count} modifica salvata."
+"notice.saved.other":
+  en: "%{count} changes saved."
+  es: "%{count} cambios guardados."
+  gl: "%{count} cambios gardados."
+  it: "%{count} modifiche salvate."
+"notice.edited":
+  en: "%{name} has changed since you opened it."
+  es: "%{name} ha cambiado desde que lo abriste."
+  gl: "%{name} cambiou desde que o abriches."
+  it: "%{name} è cambiato da quando l'hai aperto."
+"notice.update":
+  en: "Update it in the %{format}"
+  es: "Actualizar en el %{format}"
+  gl: "Actualizar no %{format}"
+  it: "Aggiorna nel %{format}"
+"notice.changed":
+  en: "Another application has changed this archive."
+  es: "Otra aplicación ha cambiado este archivo."
+  gl: "Outra aplicación cambiou este arquivo."
+  it: "Un'altra applicazione ha modificato questo archivio."
+"notice.open_again":
+  en: "Open it again"
+  es: "Volver a abrirlo"
+  gl: "Volver abrilo"
+  it: "Riaprilo"
+"changes.pending.one":
+  en: "%{count} change not saved"
+  es: "%{count} cambio sin guardar"
+  gl: "%{count} cambio sen gardar"
+  it: "%{count} modifica non salvata"
+"changes.pending.other":
+  en: "%{count} changes not saved"
+  es: "%{count} cambios sin guardar"
+  gl: "%{count} cambios sen gardar"
+  it: "%{count} modifiche non salvate"
+"changes.added.one":
+  en: "%{count} new file"
+  es: "%{count} archivo nuevo"
+  gl: "%{count} ficheiro novo"
+  it: "%{count} file nuovo"
+"changes.added.other":
+  en: "%{count} new files"
+  es: "%{count} archivos nuevos"
+  gl: "%{count} ficheiros novos"
+  it: "%{count} file nuovi"
+"changes.updated.one":
+  en: "%{count} updated"
+  es: "%{count} actualizado"
+  gl: "%{count} actualizado"
+  it: "%{count} aggiornato"
+"changes.updated.other":
+  en: "%{count} updated"
+  es: "%{count} actualizados"
+  gl: "%{count} actualizados"
+  it: "%{count} aggiornati"
+"changes.renamed.one":
+  en: "%{count} renamed"
+  es: "%{count} renombrado"
+  gl: "%{count} renomeado"
+  it: "%{count} rinominato"
+"changes.renamed.other":
+  en: "%{count} renamed"
+  es: "%{count} renombrados"
+  gl: "%{count} renomeados"
+  it: "%{count} rinominati"
+"changes.removed.one":
+  en: "%{count} that will be removed"
+  es: "%{count} que se quitará"
+  gl: "%{count} que se quitará"
+  it: "%{count} che sarà rimosso"
+"changes.removed.other":
+  en: "%{count} that will be removed"
+  es: "%{count} que se quitarán"
+  gl: "%{count} que se quitarán"
+  it: "%{count} che saranno rimossi"
+"changes.slow":
+  en: "%{format} archives are compressed again from the start. It will take longer than a ZIP."
+  es: "Los %{format} se vuelven a comprimir enteros. Tardará más que un ZIP."
+  gl: "Os %{format} vólvense comprimir enteiros. Tardará máis ca un ZIP."
+  it: "Gli archivi %{format} vengono ricompressi per intero. Ci vorrà più di uno ZIP."
+"changes.new_folder":
+  en: "New folder"
+  es: "Nueva carpeta"
+  gl: "Novo cartafol"
+  it: "Nuova cartella"
+"changes.invalid_name":
+  en: "A name cannot be empty nor have bars."
+  es: "Un nombre no puede estar vacío ni llevar barras."
+  gl: "Un nome non pode estar baleiro nin levar barras."
+  it: "Un nome non può essere vuoto né contenere barre."
+"changes.name_taken":
+  en: "There is already something called %{name} there."
+  es: "Ya hay algo que se llama %{name} ahí."
+  gl: "Xa hai algo que se chama %{name} aí."
+  it: "C'è già qualcosa che si chiama %{name}."
+"close.title":
+  en: "Save the changes?"
+  es: "¿Guardar los cambios?"
+  gl: "Gardar os cambios?"
+  it: "Salvare le modifiche?"
+"close.text":
+  en: "%{name} has %{pending}: %{changes}."
+  es: "%{name} tiene %{pending}: %{changes}."
+  gl: "%{name} ten %{pending}: %{changes}."
+  it: "%{name} ha %{pending}: %{changes}."
+"close.discard":
+  en: "Don't save"
+  es: "No guardar"
+  gl: "Non gardar"
+  it: "Non salvare"
+"close.busy":
+  en: "Stop and close?"
+  es: "¿Parar y cerrar?"
+  gl: "Parar e pechar?"
+  it: "Interrompere e chiudere?"
+"close.busy_detail":
+  en: "Fardo is still working. What is half done will be deleted."
+  es: "Fardo todavía está trabajando. Lo que esté a medias se borrará."
+  gl: "Fardo aínda está a traballar. O que estea a medias borrarase."
+  it: "Fardo sta ancora lavorando. Quello che è a metà verrà eliminato."
+"close.stop":
+  en: "Stop and close"
+  es: "Parar y cerrar"
+  gl: "Parar e pechar"
+  it: "Interrompi e chiudi"
+"conflict.title":
+  en: "“%{name}” already exists"
+  es: "Ya existe «%{name}»"
+  gl: "Xa existe «%{name}»"
+  it: "«%{name}» esiste già"
+"conflict.text":
+  en: "There is a file with that name in %{folder}."
+  es: "En %{folder} hay un archivo con ese nombre."
+  gl: "En %{folder} hai un ficheiro con ese nome."
+  it: "In %{folder} c'è un file con quel nome."
+"conflict.new":
+  en: "The one in the %{format}"
+  es: "El del %{format}"
+  gl: "O do %{format}"
+  it: "Quello nel %{format}"
+"conflict.old":
+  en: "The one that is there"
+  es: "El que ya está"
+  gl: "O que xa está"
+  it: "Quello che c'è già"
+"conflict.newer":
+  en: "Newer"
+  es: "Más reciente"
+  gl: "Máis recente"
+  it: "Più recente"
+"conflict.all.one":
+  en: "Do the same with the other conflict"
+  es: "Hacer lo mismo con el otro conflicto"
+  gl: "Facer o mesmo co outro conflito"
+  it: "Fai lo stesso con l'altro conflitto"
+"conflict.all.other":
+  en: "Do the same with the other %{count} conflicts"
+  es: "Hacer lo mismo con los otros %{count} conflictos"
+  gl: "Facer o mesmo cos outros %{count} conflitos"
+  it: "Fai lo stesso con gli altri %{count} conflitti"
+"conflict.skip":
+  en: "Skip"
+  es: "Omitir"
+  gl: "Omitir"
+  it: "Salta"
+"conflict.replace":
+  en: "Replace"
+  es: "Reemplazar"
+  gl: "Substituír"
+  it: "Sostituisci"
+"conflict.keep_both":
+  en: "Keep both"
+  es: "Conservar ambos"
+  gl: "Conservar ambos"
+  it: "Conserva entrambi"
+"growth.title":
+  en: "Extract it anyway?"
+  es: "¿Extraerlo de todas formas?"
+  gl: "Extraelo de todas formas?"
+  it: "Estrarlo comunque?"
+"growth.text":
+  en: "%{name} would take %{size}, %{times} times its size. Some archives are made like that to fill a disk."
+  es: "%{name} ocuparía %{size}, %{times} veces su tamaño. Algunos archivos se hacen así para llenar un disco."
+  gl: "%{name} ocuparía %{size}, %{times} veces o seu tamaño. Algúns arquivos fanse así para encher un disco."
+  it: "%{name} occuperebbe %{size}, %{times} volte la sua dimensione. Alcuni archivi sono fatti così per riempire un disco."
+"growth.extract":
+  en: "Extract it"
+  es: "Extraerlo"
+  gl: "Extraelo"
+  it: "Estrai"
+"password.title":
+  en: "It needs a password"
+  es: "Hace falta la contraseña"
+  gl: "Fai falta o contrasinal"
+  it: "Serve la password"
+"password.text":
+  en: "%{name} is encrypted."
+  es: "%{name} está cifrado."
+  gl: "%{name} está cifrado."
+  it: "%{name} è cifrato."
+"password.placeholder":
+  en: "Password"
+  es: "Contraseña"
+  gl: "Contrasinal"
+  it: "Password"
+"password.locked":
+  en: "This archive asks for a password"
+  es: "Este archivo pide una contraseña"
+  gl: "Este arquivo pide un contrasinal"
+  it: "Questo archivio chiede una password"
+"password.locked_detail":
+  en: "Without it, not even the names of what it has can be seen."
+  es: "Sin ella no se ven ni los nombres de lo que hay dentro."
+  gl: "Sen el non se ven nin os nomes do que hai dentro."
+  it: "Senza, non si vedono nemmeno i nomi di quello che contiene."
+"password.detail":
+  en: "%{format} · %{size} · contents and names encrypted"
+  es: "%{format} · %{size} · contenido y nombres cifrados"
+  gl: "%{format} · %{size} · contido e nomes cifrados"
+  it: "%{format} · %{size} · contenuto e nomi cifrati"
+"compose.title":
+  en: "New archive"
+  es: "Archivo nuevo"
+  gl: "Arquivo novo"
+  it: "Nuovo archivio"
+"compose.name":
+  en: "Name"
+  es: "Nombre"
+  gl: "Nome"
+  it: "Nome"
+"compose.counting":
+  en: "Counting…"
+  es: "Contando…"
+  gl: "Contando…"
+  it: "Conteggio…"
+"compose.or_drop":
+  en: "or drop them here"
+  es: "o arrástralos aquí"
+  gl: "ou arrástraos aquí"
+  it: "o trascinali qui"
+"compose.format":
+  en: "Format"
+  es: "Formato"
+  gl: "Formato"
+  it: "Formato"
+"compose.more":
+  en: "More formats"
+  es: "Más formatos"
+  gl: "Máis formatos"
+  it: "Altri formati"
+"compose.level":
+  en: "Compression"
+  es: "Compresión"
+  gl: "Compresión"
+  it: "Compressione"
+"compose.faster":
+  en: "Faster"
+  es: "Más rápida"
+  gl: "Máis rápida"
+  it: "Più veloce"
+"compose.smaller":
+  en: "Smaller"
+  es: "Más pequeña"
+  gl: "Máis pequena"
+  it: "Più piccola"
+"compose.password":
+  en: "Password"
+  es: "Contraseña"
+  gl: "Contrasinal"
+  it: "Password"
+"compose.no_password":
+  en: "Without a password"
+  es: "Sin contraseña"
+  gl: "Sen contrasinal"
+  it: "Senza password"
+"compose.no_tar_password":
+  en: "TAR archives have no password. To encrypt, use 7Z or ZIP."
+  es: "Los TAR no admiten contraseña. Para cifrar, usa 7Z o ZIP."
+  gl: "Os TAR non admiten contrasinal. Para cifrar, usa 7Z ou ZIP."
+  it: "Gli archivi TAR non hanno password. Per cifrare usa 7Z o ZIP."
+"compose.hide_names":
+  en: "Hide the names too"
+  es: "Ocultar también los nombres"
+  gl: "Agochar tamén os nomes"
+  it: "Nascondi anche i nomi"
+"compose.split":
+  en: "Split in parts"
+  es: "Dividir en partes"
+  gl: "Dividir en partes"
+  it: "Dividi in parti"
+"compose.save_in":
+  en: "Save in"
+  es: "Guardar en"
+  gl: "Gardar en"
+  it: "Salva in"
+"compose.parts":
+  en: "Several files will be made: %{extension}.001, .002…"
+  es: "Se crearán varios archivos %{extension}.001, .002…"
+  gl: "Crearanse varios ficheiros %{extension}.001, .002…"
+  it: "Verranno creati più file %{extension}.001, .002…"
+"compose.exists":
+  en: "Replace the archive?"
+  es: "¿Reemplazar el archivo?"
+  gl: "Substituír o arquivo?"
+  it: "Sostituire l'archivio?"
+"compose.exists_detail":
+  en: "There is already a file called %{name} in that folder."
+  es: "Ya hay un archivo que se llama %{name} en esa carpeta."
+  gl: "Xa hai un ficheiro que se chama %{name} nese cartafol."
+  it: "In quella cartella c'è già un file che si chiama %{name}."
+"format.zip":
+  en: "Opens in any computer"
+  es: "Se abre en cualquier equipo"
+  gl: "Ábrese en calquera equipo"
+  it: "Si apre in qualsiasi computer"
+"format.7z":
+  en: "The smallest one"
+  es: "El que menos ocupa"
+  gl: "O que menos ocupa"
+  it: "Quello che occupa meno"
+"format.zst":
+  en: "The fastest one"
+  es: "El más rápido"
+  gl: "O máis rápido"
+  it: "Il più veloce"
+"format.gz":
+  en: "The usual one in Linux"
+  es: "El habitual en Linux"
+  gl: "O habitual en Linux"
+  it: "Quello abituale in Linux"
+"level.fastest":
+  en: "The fastest"
+  es: "La más rápida"
+  gl: "A máis rápida"
+  it: "La più veloce"
+"level.fast":
+  en: "Fast"
+  es: "Rápida"
+  gl: "Rápida"
+  it: "Veloce"
+"level.normal":
+  en: "Normal"
+  es: "Normal"
+  gl: "Normal"
+  it: "Normale"
+"level.high":
+  en: "High"
+  es: "Alta"
+  gl: "Alta"
+  it: "Alta"
+"level.maximum":
+  en: "Maximum"
+  es: "Máxima"
+  gl: "Máxima"
+  it: "Massima"
+"level.none":
+  en: "It does not compress"
+  es: "No comprime"
+  gl: "Non comprime"
+  it: "Non comprime"
+"split.none":
+  en: "One file"
+  es: "Un solo archivo"
+  gl: "Un só ficheiro"
+  it: "Un solo file"
+"split.parts":
+  en: "Parts of %{size}"
+  es: "Partes de %{size}"
+  gl: "Partes de %{size}"
+  it: "Parti da %{size}"
+"properties.format":
+  en: "Format"
+  es: "Formato"
+  gl: "Formato"
+  it: "Formato"
+"properties.folder":
+  en: "Folder"
+  es: "Carpeta"
+  gl: "Cartafol"
+  it: "Cartella"
+"properties.path":
+  en: "Path"
+  es: "Ruta"
+  gl: "Ruta"
+  it: "Percorso"
+"properties.parts":
+  en: "Parts"
+  es: "Partes"
+  gl: "Partes"
+  it: "Parti"
+"properties.password":
+  en: "With a password"
+  es: "Con contraseña"
+  gl: "Con contrasinal"
+  it: "Con password"
+"properties.mode":
+  en: "Permissions"
+  es: "Permisos"
+  gl: "Permisos"
+  it: "Permessi"
+"properties.crc":
+  en: "CRC-32"
+  es: "CRC-32"
+  gl: "CRC-32"
+  it: "CRC-32"
+"properties.yes":
+  en: "Yes"
+  es: "Sí"
+  gl: "Si"
+  it: "Sì"
+"properties.no":
+  en: "No"
+  es: "No"
+  gl: "Non"
+  it: "No"
+"quick_look.more":
+  en: "This is only the start of the file."
+  es: "Esto es solo el principio del archivo."
+  gl: "Isto é só o principio do ficheiro."
+  it: "Questo è solo l'inizio del file."
+"quick_look.nothing":
+  en: "There is no quick look of this file"
+  es: "Este archivo no tiene vista rápida"
+  gl: "Este ficheiro non ten vista rápida"
+  it: "Questo file non ha un'anteprima"
+"quick_look.nothing_detail":
+  en: "Texts and images have one. Open it to see it in its application."
+  es: "La tienen los textos y las imágenes. Ábrelo para verlo en su aplicación."
+  gl: "Téñena os textos e as imaxes. Ábreo para velo na súa aplicación."
+  it: "Ce l'hanno i testi e le immagini. Aprilo per vederlo nella sua applicazione."
+"small.extract_here":
+  en: "Extract here"
+  es: "Extraer aquí"
+  gl: "Extraer aquí"
+  it: "Estrai qui"
+"small.tasks":
+  en: "Fardo, %{count} tasks"
+  es: "Fardo, %{count} tareas"
+  gl: "Fardo, %{count} tarefas"
+  it: "Fardo, %{count} attività"
+"small.extracting":
+  en: "Extracting %{name}"
+  es: "Extrayendo %{name}"
+  gl: "Extraendo %{name}"
+  it: "Estrazione di %{name}"
+"small.compressing":
+  en: "Compressing %{name}"
+  es: "Comprimiendo %{name}"
+  gl: "Comprimindo %{name}"
+  it: "Compressione di %{name}"
+"small.waiting":
+  en: "Waiting"
+  es: "En cola"
+  gl: "En cola"
+  it: "In coda"
+"small.cancelled":
+  en: "Cancelled"
+  es: "Cancelado"
+  gl: "Cancelado"
+  it: "Annullato"
+"small.grows":
+  en: "It would take %{size}, %{times} times its size. It can be made to fill the disk."
+  es: "Ocuparía %{size}, %{times} veces su tamaño. Puede estar hecho para llenar el disco."
+  gl: "Ocuparía %{size}, %{times} veces o seu tamaño. Pode estar feito para encher o disco."
+  it: "Occuperebbe %{size}, %{times} volte la sua dimensione. Può essere fatto per riempire il disco."
+"small.missing.one":
+  en: "%{count} file was not extracted."
+  es: "%{count} archivo no se ha extraído."
+  gl: "%{count} ficheiro non se extraeu."
+  it: "%{count} file non è stato estratto."
+"small.missing.other":
+  en: "%{count} files were not extracted."
+  es: "%{count} archivos no se han extraído."
+  gl: "%{count} ficheiros non se extraeron."
+  it: "%{count} file non sono stati estratti."
+"small.size":
+  en: "%{original} in %{size}"
+  es: "%{original} en %{size}"
+  gl: "%{original} en %{size}"
+  it: "%{original} in %{size}"
+"small.open_in_fardo":
+  en: "Open in Fardo"
+  es: "Abrir en Fardo"
+  gl: "Abrir en Fardo"
+  it: "Apri in Fardo"
+"error.not_found":
+  en: "It is not there any more."
+  es: "Ya no está ahí."
+  gl: "Xa non está aí."
+  it: "Non c'è più."
+"error.denied":
+  en: "You have no permission to read or write there."
+  es: "No tienes permiso para leer o escribir ahí."
+  gl: "Non tes permiso para ler ou escribir aí."
+  it: "Non hai il permesso di leggere o scrivere lì."
+"error.disk":
+  en: "The disk gave an error: %{reason}"
+  es: "El disco ha dado un error: %{reason}"
+  gl: "O disco deu un erro: %{reason}"
+  it: "Il disco ha dato un errore: %{reason}"
+"error.not_an_archive":
+  en: "It is not an archive, or Fardo does not know its format."
+  es: "No es un archivo comprimido, o Fardo no conoce su formato."
+  gl: "Non é un arquivo comprimido, ou Fardo non coñece o seu formato."
+  it: "Non è un archivio, o Fardo non conosce il suo formato."
+"error.unsupported":
+  en: "It uses something that Fardo does not know: %{what}."
+  es: "Usa algo que Fardo no conoce: %{what}."
+  gl: "Usa algo que Fardo non coñece: %{what}."
+  it: "Usa qualcosa che Fardo non conosce: %{what}."
+"error.password_needed":
+  en: "It needs a password."
+  es: "Necesita una contraseña."
+  gl: "Necesita un contrasinal."
+  it: "Serve una password."
+"error.wrong_password":
+  en: "That is not the password."
+  es: "Esa no es la contraseña."
+  gl: "Ese non é o contrasinal."
+  it: "La password non è quella."
+"error.damaged":
+  en: "It is damaged, and cannot be read."
+  es: "Está dañado y no se puede leer."
+  gl: "Está danado e non se pode ler."
+  it: "È danneggiato e non si può leggere."
+"error.missing_part":
+  en: "%{part} is missing. Put it in the same folder as the others and try again."
+  es: "Falta %{part}. Ponla en la misma carpeta que las demás y vuelve a intentarlo."
+  gl: "Falta %{part}. Ponna no mesmo cartafol ca as demais e téntao de novo."
+  it: "Manca %{part}. Mettila nella stessa cartella delle altre e riprova."
+"error.changed":
+  en: "Another application has changed the archive. Open it again."
+  es: "Otra aplicación ha cambiado el archivo. Ábrelo de nuevo."
+  gl: "Outra aplicación cambiou o arquivo. Ábreo de novo."
+  it: "Un'altra applicazione ha modificato l'archivio. Aprilo di nuovo."
+"error.no_space":
+  en: "There is no room in the disk."
+  es: "No hay sitio en el disco."
+  gl: "Non hai sitio no disco."
+  it: "Non c'è spazio sul disco."
+"error.exists":
+  en: "There is already a file with that name."
+  es: "Ya hay un archivo con ese nombre."
+  gl: "Xa hai un ficheiro con ese nome."
+  it: "C'è già un file con quel nome."
+"error.unreadable":
+  en: "%{name} cannot be read."
+  es: "%{name} no se puede leer."
+  gl: "%{name} non se pode ler."
+  it: "%{name} non si può leggere."
+"error.cancelled":
+  en: "Cancelled."
+  es: "Cancelado."
+  gl: "Cancelado."
+  it: "Annullato."
+"error.clipboard":
+  en: "The files could not go to the clipboard."
+  es: "Los archivos no han podido ir al portapapeles."
+  gl: "Os ficheiros non puideron ir ao portapapeis."
+  it: "I file non sono andati negli appunti."
+"error.trash":
+  en: "The archive could not go to the trash. %{reason}"
+  es: "El archivo no ha podido ir a la papelera. %{reason}"
+  gl: "O arquivo non puido ir ao lixo. %{reason}"
+  it: "L'archivio non è andato nel cestino. %{reason}"
+"error.failed_files.one":
+  en: "%{count} file failed."
+  es: "%{count} archivo ha fallado."
+  gl: "%{count} ficheiro fallou."
+  it: "%{count} file non è riuscito."
+"error.failed_files.other":
+  en: "%{count} files failed."
+  es: "%{count} archivos han fallado."
+  gl: "%{count} ficheiros fallaron."
+  it: "%{count} file non sono riusciti."

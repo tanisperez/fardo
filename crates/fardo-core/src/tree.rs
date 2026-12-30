@@ -18,7 +18,8 @@ use crate::{Addition, EntryChange, Listing, Plan, path};
 pub struct NodeId(u32);
 
 impl NodeId {
-    fn index(self) -> usize {
+    /// Its place among the nodes, that never changes.
+    pub fn index(self) -> usize {
         self.0 as usize
     }
 }

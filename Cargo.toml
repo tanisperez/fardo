@@ -38,6 +38,10 @@ flate2 = { version = "1.1", default-features = false, features = ["zlib-rs"] }
 lzma-rust2 = "0.27"
 zstd = { version = "0.14", features = ["zstdmt"] }
 bzip2 = "0.6"
+# The questions of a task, from its thread to the window. Already built by gpui.
+async-channel = "2.5"
+# The files of the clipboard, as Hórreo.
+arboard = { version = "3.7", default-features = false, features = ["wayland-data-control"] }
 # What the .gitignore of a folder says.
 ignore = "0.4"
 # How much room a disk has, as Hórreo and Vano.
