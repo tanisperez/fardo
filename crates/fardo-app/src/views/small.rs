@@ -774,6 +774,12 @@ impl Render for SmallView {
             }))
             .child(
                 telaio_app::window::title_bar(window, cx)
+                    // Without this, the button of Linux closes the window and nothing asks before.
+                    .on_close_window(cx.listener(|view, _, window, cx| {
+                        if view.should_close(window, cx) {
+                            window.remove_window();
+                        }
+                    }))
                     .h(px(SMALL_TITLE_HEIGHT))
                     .child(
                         h_flex()

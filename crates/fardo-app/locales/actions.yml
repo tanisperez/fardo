@@ -80,11 +80,16 @@ _version: 2
   es: "Extraer %{count} archivos"
   gl: "Extraer %{count} ficheiros"
   it: "Estrai %{count} file"
-"action.extract_others":
-  en: "Extract the other %{count}"
-  es: "Extraer los otros %{count}"
-  gl: "Extraer os outros %{count}"
-  it: "Estrai gli altri %{count}"
+"action.extract_others.one":
+  en: "Extract the other file"
+  es: "Extraer el otro archivo"
+  gl: "Extraer o outro ficheiro"
+  it: "Estrai l'altro file"
+"action.extract_others.other":
+  en: "Extract the other %{count} files"
+  es: "Extraer los otros %{count} archivos"
+  gl: "Extraer os outros %{count} ficheiros"
+  it: "Estrai gli altri %{count} file"
 "action.extract_to":
   en: "Extract to…"
   es: "Extraer en…"

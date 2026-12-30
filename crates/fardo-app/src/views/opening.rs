@@ -192,7 +192,8 @@ impl AppView {
         if listing.blocked() > 0 {
             self.notices.push(Notice::Blocked);
         }
-        if !archive.can_modify() {
+        // Of one that is cut, that is what there is to know.
+        if !archive.can_modify() && !listing.truncated {
             self.notices.push(Notice::ReadOnly);
         }
         self.destination = self.first_destination(&path);

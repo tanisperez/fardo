@@ -100,6 +100,12 @@ impl AppView {
         )
         .on_click(cx.listener(|this, _, window, cx| this.ask_new(window, cx)));
         let bar = telaio_app::window::title_bar(window, cx)
+            // Without this, the button of Linux closes the window and nothing asks before.
+            .on_close_window(cx.listener(|view, _, window, cx| {
+                if view.should_close(window, cx) {
+                    window.remove_window();
+                }
+            }))
             .h(px(TITLE_BAR_HEIGHT))
             .child(
                 h_flex()

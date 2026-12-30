@@ -238,11 +238,9 @@ impl AppView {
         let label = match selected {
             true => plural("action.extract_files", files),
             // Some of them cannot come out.
-            false if session.leaves_some() && files < whole => t!(
-                "action.extract_others",
-                count = telaio_app::number::format_integer(files as u64)
-            )
-            .into_owned(),
+            false if session.leaves_some() && files < whole => {
+                plural("action.extract_others", files)
+            }
             false => t!("action.extract_all").into_owned(),
         };
         let info = match (self.missing_room(), &self.room) {
