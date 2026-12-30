@@ -1,0 +1,18 @@
+[package]
+name = "fardo-core"
+description = "The domain model of Fardo: formats, entries, the tree of an archive and its pending changes. No IO."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+# The order of the names: "plan2" before "plan10".
+telaio-text = { workspace = true }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }
+
+[lints]
+workspace = true

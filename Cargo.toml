@@ -1,0 +1,68 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+default-members = ["crates/*"]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0-dev"
+publish = false
+license = "Apache-2.0"
+authors = ["Estanislao Pérez Nartallo <tanisperez@gmail.com>"]
+
+[workspace.dependencies]
+gpui-kit = "1.0.0"
+# The design system and standard components shared with the other desktop apps.
+telaio-ui = { git = "https://github.com/tanisperez/telaio", tag = "v0.67.0" }
+# The application shell: logging, command line pieces, language, numbers, paths, window bootstrap.
+telaio-app = { features = ["update"], git = "https://github.com/tanisperez/telaio", tag = "v0.67.0" }
+# The in-app updater: the releases of GitHub, downloads and installs.
+telaio-update = { git = "https://github.com/tanisperez/telaio", tag = "v0.67.0" }
+telaio-text = { git = "https://github.com/tanisperez/telaio", tag = "v0.67.0" }
+serde = "1"
+thiserror = "2"
+toml = "1"
+log = "0.4"
+dirs = "6"
+# Already built by gpui-component (translations); same version.
+rust-i18n = "4.2"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+# The archive formats. They read what a stranger wrote: see "Dependencies to watch" in AGENTS.md.
+zip = { version = "9.10", default-features = false, features = ["aes-crypto", "bzip2", "deflate-flate2-zlib-rs", "deflate64", "lzma", "ppmd", "xz", "zstd"] }
+sevenz-rust2 = { version = "0.30", features = ["bzip2", "deflate", "ppmd", "zstd"] }
+rars = { version = "0.13", default-features = false, features = ["cjk-names", "encryption", "parallel"] }
+tar = { version = "0.4", default-features = false }
+cab = "0.6"
+hadris-iso = { version = "2.5", default-features = false, features = ["joliet", "read", "std", "sync"] }
+flate2 = { version = "1.1", default-features = false, features = ["zlib-rs"] }
+lzma-rust2 = "0.27"
+zstd = { version = "0.14", features = ["zstdmt"] }
+bzip2 = "0.6"
+# How much room a disk has, as Hórreo and Vano.
+sysinfo = { version = "0.40", default-features = false, features = ["disk"] }
+# The system trash, as Hórreo, Vano and ted.
+trash = "5"
+pretty_assertions = "1.4"
+tempfile = "3"
+
+[workspace.lints.clippy]
+all = "warn"
+unwrap_used = "warn"
+expect_used = "warn"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+# As in Postino: fat LTO, one codegen unit and stripped. Panics stay as unwind.
+[profile.release]
+lto = "fat"
+codegen-units = 1
+strip = true
+
+# gpui, the codecs and the other dependencies are far too slow unoptimized (Postino #34).
+[profile.dev.package."*"]
+opt-level = 2
+
+# So are the loops over the bytes of an archive.
+[profile.dev.package.fardo-archive]
+opt-level = 2
