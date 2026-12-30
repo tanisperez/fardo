@@ -20,7 +20,6 @@
 set -euo pipefail
 
 name=fardo
-app_id=codes.tanis.fardo
 site=https://fardo.tanis.codes
 
 usage() {

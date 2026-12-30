@@ -200,13 +200,14 @@ mod tests {
             .flat_map(|group| group.types)
             .map(|kind| format!("{kind};"))
             .collect();
-        let line = format!("\nMimeType={every}\n");
+        let line = format!("MimeType={every}");
         let entry = include_str!("../../../../packaging/linux/codes.tanis.fardo.desktop");
         let menu = include_str!(
             "../../../../packaging/linux/servicemenus/codes.tanis.fardo.extract.desktop"
         );
-        assert!(entry.contains(&line), "{line}");
-        assert!(menu.contains(&line), "{line}");
+        // By lines: Git may end them with CRLF on Windows.
+        assert!(entry.lines().any(|found| found == line), "{line}");
+        assert!(menu.lines().any(|found| found == line), "{line}");
         let installer = include_str!("../../../../packaging/windows/fardo.iss");
         for extension in GROUPS.iter().flat_map(|group| group.extensions.split(' ')) {
             let last = extension.rsplit('.').next().unwrap_or_default();
