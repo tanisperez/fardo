@@ -433,6 +433,66 @@ fn a_damaged_file_does_not_stop_the_others() {
     assert!(matches!(open(&path), Err(Error::NotAnArchive)));
 }
 
+/// A TAR with two files, whole: 512 bytes of header and 512 of content each one, and its end.
+fn two_files() -> Vec<u8> {
+    let mut builder = tar::Builder::new(Vec::new());
+    for name in ["a.txt", "b.txt"] {
+        let mut file = tar::Header::new_gnu();
+        file.set_size(3);
+        file.set_mode(0o644);
+        builder.append_data(&mut file, name, &b"abc"[..]).unwrap();
+    }
+    builder.into_inner().unwrap()
+}
+
+#[test]
+fn a_tar_that_is_cut_says_it() {
+    let root = tempfile::tempdir().unwrap();
+    let whole = two_files();
+    let path = root.path().join("a.tar");
+    for (len, files, truncated) in [
+        (whole.len(), 2, false),
+        // One block of zeros is enough: some programs write only one.
+        (2048 + 512, 2, false),
+        (2048, 2, true),
+        (1024, 1, true),
+        // In the middle of a header.
+        (1024 + 100, 1, true),
+    ] {
+        fs::write(&path, &whole[..len]).unwrap();
+        let archive = open(&path).unwrap();
+        let listing = archive.listing();
+        assert_eq!(
+            (listing.entries.len(), listing.truncated),
+            (files, truncated),
+            "{len}"
+        );
+        assert_eq!(archive.can_modify(), !truncated, "{len}");
+        let out = tempfile::tempdir().unwrap();
+        let extracted = extract_all(&archive, out.path()).unwrap();
+        assert!(extracted.failed.is_empty(), "{len}");
+        assert_eq!(
+            (extracted.files, extracted.ends_badly),
+            (files, truncated),
+            "{len}"
+        );
+    }
+}
+
+#[test]
+fn a_compressed_tar_without_its_end_is_whole() {
+    // Its compression says whether it is cut, and some programs never write the end.
+    let root = tempfile::tempdir().unwrap();
+    let path = root.path().join("a.tar.gz");
+    let mut packed = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::fast());
+    packed.write_all(&two_files()[..2048]).unwrap();
+    fs::write(&path, packed.finish().unwrap()).unwrap();
+    let archive = open(&path).unwrap();
+    assert_eq!(archive.listing().entries.len(), 2);
+    assert!(!archive.listing().truncated);
+    assert!(!test(&archive, &Control::new()).unwrap().ends_badly);
+}
+
 #[test]
 fn one_file_goes_where_it_is_asked() {
     let root = tempfile::tempdir().unwrap();

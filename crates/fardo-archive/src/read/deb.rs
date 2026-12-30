@@ -78,7 +78,7 @@ fn sections(input: &mut PartsReader) -> Result<Vec<Section>> {
 pub(super) fn list(mut input: PartsReader, _control: &Control) -> Result<Listed> {
     let mut listed = Listed::default();
     for section in sections(&mut input)? {
-        let part = tar::list_stream(section.open(&mut input)?, section.prefix)?;
+        let part = tar::list_stream(section.open(&mut input)?, section.filter, section.prefix)?;
         listed.entries.extend(part.entries);
         listed.truncated |= part.truncated;
     }
@@ -89,7 +89,13 @@ pub(super) fn list(mut input: PartsReader, _control: &Control) -> Result<Listed>
 pub(super) fn read(mut input: PartsReader, sink: &mut dyn Sink, control: &Control) -> Result<()> {
     let mut first = 0;
     for section in sections(&mut input)? {
-        first = tar::read_stream(section.open(&mut input)?, first, sink, control)?;
+        first = tar::read_stream(
+            section.open(&mut input)?,
+            section.filter,
+            first,
+            sink,
+            control,
+        )?;
     }
     Ok(())
 }
