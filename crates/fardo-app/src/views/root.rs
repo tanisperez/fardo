@@ -285,34 +285,9 @@ impl Render for AppView {
             .on_drop(cx.listener(|this, paths: &ExternalPaths, window, cx| {
                 this.drop_paths(paths.paths().to_vec(), None, window, cx)
             }))
-            .child(drops_after_a_key())
             .child(self.render_title_bar(window, cx))
             .child(self.render_content(window, cx))
     }
-}
-
-/// After a key, gpui 0.3.0 takes nothing as being under the pointer until the mouse moves, and
-/// files dragged from another application do not count as a move: what is dropped is lost. This
-/// sends the first step of the drag again, as the move of the mouse it is.
-fn drops_after_a_key() -> impl IntoElement {
-    canvas(
-        |_, _, _| (),
-        |_, _, window, _| {
-            window.on_mouse_event(|event: &MouseMoveEvent, phase, window, cx| {
-                if phase == DispatchPhase::Capture
-                    && cx.has_active_drag()
-                    && window.last_input_was_keyboard()
-                {
-                    let event = PlatformInput::MouseMove(event.clone());
-                    window.defer(cx, move |window, cx| {
-                        window.dispatch_event(event, cx);
-                    });
-                }
-            });
-        },
-    )
-    .absolute()
-    .size_0()
 }
 
 #[cfg(test)]
@@ -373,7 +348,7 @@ mod tests {
     }
 
     /// gpui believes that nothing is under the pointer after a key, and a drop is not a move of
-    /// the mouse that takes it out of there.
+    /// the mouse that takes it out of there. The title bar of telaio does.
     #[gpui_kit::test]
     fn a_drop_after_a_key_goes_into_the_archive(cx: &mut TestAppContext) {
         let root = tempfile::tempdir().unwrap();

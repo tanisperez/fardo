@@ -246,46 +246,30 @@ impl AppView {
             .scroll_handle(self.settings_page.scroll.clone())
             .heading(category.label())
             .sections(sections)
-            // All of it at the end: telaio does not let the start shrink, and in a narrow window it
-            // would push the buttons out.
             .footer(
-                div(),
+                div()
+                    .font_family(mono)
+                    .text_size(px(11.5))
+                    .text_color(cx.palette().fg_muted)
+                    .max_w(px(240.0))
+                    .truncate()
+                    .child(shown),
                 h_flex()
-                    .flex_1()
-                    .min_w_0()
-                    .justify_between()
                     .gap(px(8.0))
                     .child(
-                        div()
-                            .font_family(mono)
-                            .text_size(px(11.5))
-                            .text_color(cx.palette().fg_muted)
-                            .max_w(px(240.0))
-                            .min_w_0()
-                            .truncate()
-                            .child(shown),
+                        GhostButton::new("settings-reset", t!("settings.reset")).on_click(
+                            cx.listener(|view, _, window, cx| view.reset_settings(window, cx)),
+                        ),
                     )
-                    .child(
-                        h_flex()
-                            .flex_none()
-                            .gap(px(8.0))
-                            .child(
-                                GhostButton::new("settings-reset", t!("settings.reset")).on_click(
-                                    cx.listener(|view, _, window, cx| {
-                                        view.reset_settings(window, cx)
-                                    }),
-                                ),
-                            )
-                            .children(path.map(|path| {
-                                SecondaryButton::new("settings-file", t!("settings.open_file"))
-                                    .icon(IconName::ExternalLink)
-                                    .on_click(cx.listener(move |view, _, _, cx| {
-                                        // A first run has not written it yet.
-                                        settings::save_settings(&view.settings);
-                                        cx.open_with_system(&path);
-                                    }))
-                            })),
-                    ),
+                    .children(path.map(|path| {
+                        SecondaryButton::new("settings-file", t!("settings.open_file"))
+                            .icon(IconName::ExternalLink)
+                            .on_click(cx.listener(move |view, _, _, cx| {
+                                // A first run has not written it yet.
+                                settings::save_settings(&view.settings);
+                                cx.open_with_system(&path);
+                            }))
+                    })),
             )
             .into_any_element()
     }
