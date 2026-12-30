@@ -84,7 +84,7 @@ jobs:
 
       # The tests run where each system's own code is compiled: Windows reads files its own way.
       - name: Test
-        run: cargo test --release --workspace --target ${{ matrix.target }}
+        run: cargo test --release --workspace --no-fail-fast --target ${{ matrix.target }}
         env:
           # On Linux the archives are checked against the programs of each format too.
           FARDO_REQUIRE_TOOLS: ${{ runner.os == 'Linux' && '1' || '' }}

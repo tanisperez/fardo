@@ -109,12 +109,16 @@ fn every_format_gives_back_what_it_got() {
 fn a_password_closes_zip_and_7z() {
     let root = tempfile::tempdir().unwrap();
     let folder = sample(root.path());
-    let word = "contraseña 1";
     for (name, format, hide_names) in [
         ("a.zip", Format::Zip, false),
         ("a.7z", Format::SevenZ, false),
         ("b.7z", Format::SevenZ, true),
     ] {
+        // A zip does not say how its password is written, and 7-Zip on Windows does not use UTF-8.
+        let word = match cfg!(windows) && format == Format::Zip {
+            true => "password 1",
+            false => "contraseña 1",
+        };
         let target = root.path().join(name);
         let recipe = Recipe {
             hide_names,
@@ -167,7 +171,7 @@ fn a_password_closes_zip_and_7z() {
     let refused = create(
         &[folder],
         &root.path().join("a.tar"),
-        &recipe(Format::Tar(None), Some(word)),
+        &recipe(Format::Tar(None), Some("password")),
         false,
         &Control::new(),
     );
