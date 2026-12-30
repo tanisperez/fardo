@@ -1973,7 +1973,7 @@ dependencies = [
 
 [[package]]
 name = "fardo-app"
-version = "0.2.0-dev"
+version = "0.1.1"
 dependencies = [
  "arboard",
  "async-channel",
@@ -1997,7 +1997,7 @@ dependencies = [
 
 [[package]]
 name = "fardo-archive"
-version = "0.2.0-dev"
+version = "0.1.1"
 dependencies = [
  "bzip2",
  "cab",
@@ -2022,7 +2022,7 @@ dependencies = [
 
 [[package]]
 name = "fardo-cli"
-version = "0.2.0-dev"
+version = "0.1.1"
 dependencies = [
  "fardo-core",
  "pretty_assertions",
@@ -2031,7 +2031,7 @@ dependencies = [
 
 [[package]]
 name = "fardo-core"
-version = "0.2.0-dev"
+version = "0.1.1"
 dependencies = [
  "pretty_assertions",
  "telaio-text",
