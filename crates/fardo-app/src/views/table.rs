@@ -220,6 +220,9 @@ impl AppView {
     }
 
     fn press_nothing(view: &Entity<Self>, window: &mut Window, cx: &mut App) {
+        if window.default_prevented() {
+            return;
+        }
         view.update(cx, |this, cx| {
             this.focus.focus(window, cx);
             if let Some(session) = this.session_mut()
@@ -484,7 +487,8 @@ impl AppView {
 
     /// The menu is of everything that is selected, or of the row under the pointer.
     fn press_right(&mut self, id: NodeId, window: &mut Window, cx: &mut Context<Self>) {
-        cx.stop_propagation();
+        // The event goes on, to the menu: this tells the list that a row took it.
+        window.prevent_default();
         self.focus.focus(window, cx);
         if let Some(session) = self.session_mut()
             && !session.is_selected(id)

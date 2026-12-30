@@ -251,6 +251,8 @@ impl Render for AppView {
         v_flex()
             .id("app")
             .key_context("App")
+            // The table has the focus of an archive. Without one the keys still need a place.
+            .when(self.session().is_none(), |app| app.track_focus(&self.focus))
             .relative()
             .size_full()
             .bg(palette.bg)

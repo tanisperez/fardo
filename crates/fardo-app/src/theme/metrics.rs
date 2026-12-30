@@ -68,6 +68,8 @@ pub const FIELD_CHEVRON: f32 = 13.0;
 pub const QUICK_LOOK_LINE: f32 = 19.0;
 /// A row of the small window that asks something.
 pub const SMALL_ASK_HEIGHT: f32 = 104.0;
+/// The line of an error under a question.
+pub const SMALL_ERROR_HEIGHT: f32 = 20.0;
 pub const SMALL_ICON: f32 = 28.0;
 /// The rows of the small window before it scrolls.
 pub const SMALL_MOST_ROWS: usize = 5;

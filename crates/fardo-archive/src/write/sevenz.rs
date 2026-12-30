@@ -16,6 +16,17 @@ use crate::{Control, codec};
 /// so they are not bigger.
 const BLOCK: u64 = 256 << 20;
 
+/// Bytes that go to the encoder.
+pub(crate) struct Fed<R>(pub(crate) R, pub(crate) Control);
+
+impl<R: Read> Read for Fed<R> {
+    fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
+        let read = self.0.read(buf)?;
+        self.1.feed(read);
+        Ok(read)
+    }
+}
+
 /// A writer with the compression of Fardo.
 pub(crate) fn writer<W: Write + Seek>(
     output: W,
@@ -34,6 +45,7 @@ pub(crate) fn writer<W: Write + Seek>(
         u64::from(dictionary) * 3,
     );
     lzma.set_cancellation(control.cancel_flag());
+    lzma.set_progress(control.encoded_counter());
     let mut methods = Vec::new();
     if let Some(password) = password {
         methods.push(AesEncoderOptions::new(Password::new(password)).into());
@@ -116,7 +128,7 @@ pub(crate) fn add<W: Write + Seek>(
             .map(|item| -> SourceReader<Box<dyn Read>> {
                 SourceReader::new(match &item.kind {
                     DiskKind::Link(target) => Box::new(Cursor::new(target.clone().into_bytes())),
-                    _ => Box::new(DiskReader::new(item, false, control)),
+                    _ => Box::new(Fed(DiskReader::new(item, false, control), control.clone())),
                 })
             })
             .collect();

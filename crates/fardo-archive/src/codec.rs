@@ -93,7 +93,7 @@ pub(crate) fn decoder<'a, R: Read + 'a>(
 pub(crate) enum Encoder<W: Write> {
     Plain(W),
     Gzip(flate2::write::GzEncoder<W>),
-    Xz(Box<XzWriterMt<W>>),
+    Xz(Box<XzWriterMt<W>>, crate::Control),
     Zstd(zstd::Encoder<'static, W>),
     Bzip2(bzip2::write::BzEncoder<W>),
 }
@@ -117,7 +117,8 @@ impl<W: Write> Encoder<W> {
                 options.set_block_size(std::num::NonZeroU64::new(u64::from(dictionary) * 3));
                 let mut writer = XzWriterMt::new(output, options, lzma_threads(dictionary))?;
                 writer.set_cancellation(control.cancel_flag())?;
-                Encoder::Xz(Box::new(writer))
+                writer.set_progress(control.encoded_counter())?;
+                Encoder::Xz(Box::new(writer), control.clone())
             }
             Some(Filter::Zstd) => {
                 let mut encoder = zstd::Encoder::new(output, zstd_level(level))?;
@@ -137,7 +138,7 @@ impl<W: Write> Encoder<W> {
         match self {
             Encoder::Plain(output) => Ok(output),
             Encoder::Gzip(encoder) => encoder.finish(),
-            Encoder::Xz(encoder) => encoder.finish(),
+            Encoder::Xz(encoder, _) => encoder.finish(),
             Encoder::Zstd(encoder) => encoder.finish(),
             Encoder::Bzip2(encoder) => encoder.finish(),
         }
@@ -149,7 +150,11 @@ impl<W: Write> Write for Encoder<W> {
         match self {
             Encoder::Plain(output) => output.write(buf),
             Encoder::Gzip(encoder) => encoder.write(buf),
-            Encoder::Xz(encoder) => encoder.write(buf),
+            Encoder::Xz(encoder, control) => {
+                let written = encoder.write(buf)?;
+                control.feed(written);
+                Ok(written)
+            }
             Encoder::Zstd(encoder) => encoder.write(buf),
             Encoder::Bzip2(encoder) => encoder.write(buf),
         }

@@ -11,10 +11,14 @@ use gpui_kit::*;
 use rust_i18n::t;
 use telaio_ui::components::OpenOnClickExt as _;
 
+use crate::state::launch::tail;
 use crate::theme::PaletteExt;
 use crate::theme::metrics::{CONTROL_HEIGHT, FIELD_CHEVRON, RADIUS_SM};
 
 use super::root::AppView;
+
+/// The longest path of a menu.
+const MENU_LETTERS: usize = 56;
 
 /// The button that looks as a field, with what it holds and its arrow.
 fn field(
@@ -47,7 +51,17 @@ fn field(
                         .with_size(px(14.0))
                         .text_color(palette.fg_muted)
                 }))
-                .child(div().flex_1().min_w_0().truncate().text_left().child(text))
+                .child(
+                    // Of a path, the end is what matters.
+                    div()
+                        .flex_1()
+                        .min_w_0()
+                        .overflow_hidden()
+                        .whitespace_nowrap()
+                        .text_ellipsis_start()
+                        .text_left()
+                        .child(text),
+                )
                 .child(
                     Icon::new(IconName::ChevronDown)
                         .flex_none()
@@ -113,7 +127,7 @@ impl AppView {
         let folders: Vec<(PathBuf, String)> = folders
             .into_iter()
             .map(|folder| {
-                let short = self.short(&folder);
+                let short = tail(&self.short(&folder), MENU_LETTERS);
                 (folder, short)
             })
             .collect();

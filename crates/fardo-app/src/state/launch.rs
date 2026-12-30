@@ -90,6 +90,20 @@ pub fn short(path: &Path, home: Option<&Path>) -> String {
     }
 }
 
+/// The end of a path that is longer than `letters`, from the start of a folder.
+pub fn tail(path: &str, letters: usize) -> String {
+    if path.chars().count() <= letters {
+        return path.to_string();
+    }
+    let mut rest = path;
+    while rest.chars().count() + 1 > letters
+        && let Some(slash) = rest[1..].find(std::path::is_separator)
+    {
+        rest = &rest[slash + 1..];
+    }
+    format!("…{rest}")
+}
+
 #[cfg(all(test, unix))]
 mod tests {
     use pretty_assertions::assert_eq;
@@ -109,6 +123,14 @@ mod tests {
         assert_eq!(read("file:///a/My%20file"), Path::new("/a/My file"));
         assert_eq!(read("file://localhost/a/100%"), Path::new("/a/100%"));
         assert_eq!(read("a.bin"), Path::new("a.bin"));
+    }
+
+    #[test]
+    fn a_long_path_keeps_its_end() {
+        assert_eq!(tail("~/a/b", 5), "~/a/b");
+        assert_eq!(tail("/home/ana/data/2026", 12), "…/data/2026");
+        assert_eq!(tail("/a/averylongname", 5), "…/averylongname");
+        assert_eq!(tail("/ñandú/ñu", 5), "…/ñu");
     }
 
     #[test]

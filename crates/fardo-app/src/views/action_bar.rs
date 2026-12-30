@@ -146,7 +146,8 @@ pub(super) fn job_row<V: 'static>(
                                 .child(job.detail()),
                         ),
                 )
-                .child(ProgressBar::new(job.share())),
+                // The bar grows along its parent, which has to be a row.
+                .child(h_flex().w_full().child(ProgressBar::new(job.share()))),
         )
         .child(
             IconButton::new("job-pause", icon)

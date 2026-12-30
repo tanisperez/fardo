@@ -24,8 +24,8 @@ use crate::state::settings::Settings;
 use crate::state::{errors, format};
 use crate::theme::PaletteExt;
 use crate::theme::metrics::{
-    LOGO_SIZE, SMALL_ASK_HEIGHT, SMALL_FOOTER_HEIGHT, SMALL_ICON, SMALL_MOST_ROWS,
-    SMALL_ROW_HEIGHT, SMALL_TITLE_HEIGHT, SMALL_WINDOW_WIDTH,
+    LOGO_SIZE, SMALL_ASK_HEIGHT, SMALL_ERROR_HEIGHT, SMALL_FOOTER_HEIGHT, SMALL_ICON,
+    SMALL_MOST_ROWS, SMALL_ROW_HEIGHT, SMALL_TITLE_HEIGHT, SMALL_WINDOW_WIDTH,
 };
 
 use super::format_icon::format_icon;
@@ -77,7 +77,6 @@ pub struct SmallView {
     tasks: Vec<Task>,
     taken: Option<Taken>,
     scroll: ScrollHandle,
-    height: f32,
 }
 
 impl SmallView {
@@ -99,7 +98,6 @@ impl SmallView {
             .collect();
         let mut view = Self {
             home: dirs::home_dir(),
-            height: Self::first_height(tasks.len()),
             focus,
             tasks,
             settings,
@@ -107,6 +105,8 @@ impl SmallView {
             scroll: ScrollHandle::new(),
         };
         view.next(window, cx);
+        // The room of the shadow is only known once there is a frame.
+        cx.on_next_frame(window, |view, window, _| view.fit(window));
         view
     }
 
@@ -381,6 +381,7 @@ impl SmallView {
 
     fn row_height(&self, task: &Task) -> f32 {
         match &task.state {
+            State::Password { error: Some(_), .. } => SMALL_ASK_HEIGHT + SMALL_ERROR_HEIGHT,
             State::Password { .. } => SMALL_ASK_HEIGHT,
             State::Running(_) if self.taken.is_some() => SMALL_ASK_HEIGHT,
             _ => SMALL_ROW_HEIGHT,
@@ -399,10 +400,17 @@ impl SmallView {
             true => SMALL_FOOTER_HEIGHT,
             false => 0.0,
         };
-        let height = SMALL_TITLE_HEIGHT + rows + footer;
-        if height != self.height {
-            self.height = height;
-            window.resize(size(px(SMALL_WINDOW_WIDTH), px(height)));
+        // The size of a window counts its shadow.
+        let Some(shadow) = window.client_inset().or(cfg!(windows).then_some(px(0.0))) else {
+            return;
+        };
+        let around = shadow * 2.0;
+        let wanted = size(
+            px(SMALL_WINDOW_WIDTH) + around,
+            px(SMALL_TITLE_HEIGHT + rows + footer) + around,
+        );
+        if window.bounds().size != wanted {
+            window.resize(wanted);
         }
     }
 
@@ -465,7 +473,7 @@ impl SmallView {
             (State::Running(_), Some(taken)) => self.render_taken(taken, cx),
             (State::Running(job), None) => v_flex()
                 .gap(px(5.0))
-                .child(ProgressBar::new(job.share()))
+                .child(h_flex().w_full().child(ProgressBar::new(job.share())))
                 .child(detail(job.detail(), muted))
                 .into_any_element(),
             (State::Password { input, error, .. }, _) => {

@@ -51,13 +51,29 @@ fn open(paths: &[PathBuf], password: Option<&str>) -> Result<Vec<Archive>> {
         .collect()
 }
 
-fn members(archives: &[Archive]) -> Result<Vec<ArchiveMember>> {
+/// The name of the volume that follows `known` ones, from the name of any of them.
+fn volume_name(known: Option<&PathBuf>, index: usize) -> String {
+    let named = known.and_then(|path| match rars::volume_name::part_width(path) {
+        Some(width) => rars::volume_name::part_style(path, index, width),
+        None if index == 0 => Some(path.with_extension("rar")),
+        None => rars::volume_name::old_style(path, index),
+    });
+    named.as_deref().and_then(Path::file_name).map_or_else(
+        || (index + 1).to_string(),
+        |name| name.to_string_lossy().into_owned(),
+    )
+}
+
+fn members(paths: &[PathBuf], archives: &[Archive]) -> Result<Vec<ArchiveMember>> {
     let last = archives.last();
     if last.is_some_and(|last| last.has_next_volume() == Some(true)) {
-        return Err(Error::MissingPart((archives.len() + 1).to_string()));
+        return Err(Error::MissingPart(volume_name(
+            paths.first(),
+            archives.len(),
+        )));
     }
     if archives.first().and_then(Archive::is_first_volume) == Some(false) {
-        return Err(Error::MissingPart("1".to_string()));
+        return Err(Error::MissingPart(volume_name(paths.first(), 0)));
     }
     match archives {
         [archive] => Ok(archive.members().collect()),
@@ -69,7 +85,7 @@ pub(super) fn list(paths: &[PathBuf], password: Option<&str>, control: &Control)
     let archives = open(paths, password)?;
     control.check()?;
     let encoding = rars::detect_volume_legacy_name_encoding(&archives);
-    let entries = members(&archives)?
+    let entries = members(paths, &archives)?
         .iter()
         .map(|member| {
             let name = member
@@ -183,7 +199,7 @@ pub(super) fn read(
     control: &Control,
 ) -> Result<()> {
     let archives = open(paths, password)?;
-    let members = members(&archives)?;
+    let members = members(paths, &archives)?;
     let wanted: Vec<bool> = (0..members.len()).map(|index| sink.wants(index)).collect();
     let needs_password =
         |(member, wanted): (&ArchiveMember, &bool)| *wanted && member.meta.is_encrypted;

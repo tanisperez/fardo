@@ -29,6 +29,10 @@ struct Shared {
     done: AtomicU64,
     total: AtomicU64,
     cancelled: Arc<AtomicBool>,
+    /// What an encoder with threads took, and what it has compressed. It reads far ahead, and
+    /// without this the progress would be at the end long before the work.
+    fed: AtomicU64,
+    encoded: Arc<AtomicU64>,
     /// [`Measure::Archive`], and not the usual one.
     by_archive: AtomicBool,
     /// So that the bytes are counted without the lock while nobody pauses.
@@ -95,8 +99,10 @@ impl Control {
     /// How it goes.
     pub fn progress(&self) -> Progress {
         let state = self.state();
+        let encoded = self.0.encoded.load(Ordering::Relaxed);
+        let waiting = self.0.fed.load(Ordering::Relaxed).saturating_sub(encoded);
         Progress {
-            done: self.0.done.load(Ordering::Relaxed),
+            done: self.0.done.load(Ordering::Relaxed).saturating_sub(waiting),
             total: self.0.total.load(Ordering::Relaxed),
             entry: state.entry,
             path: state.path.clone(),
@@ -113,6 +119,8 @@ impl Control {
             .by_archive
             .store(measure == Measure::Archive, Ordering::Relaxed);
         self.0.done.store(0, Ordering::Relaxed);
+        self.0.fed.store(0, Ordering::Relaxed);
+        self.0.encoded.store(0, Ordering::Relaxed);
         self.0.total.store(total, Ordering::Relaxed);
     }
 
@@ -160,6 +168,16 @@ impl Control {
     /// Counts bytes of the files.
     pub(crate) fn files(&self, bytes: usize) -> io::Result<()> {
         self.count(Measure::Files, bytes)
+    }
+
+    /// The counter of an encoder that says how much it has compressed.
+    pub(crate) fn encoded_counter(&self) -> Arc<AtomicU64> {
+        self.0.encoded.clone()
+    }
+
+    /// Counts bytes that go into an encoder with [`Self::encoded_counter`].
+    pub(crate) fn feed(&self, bytes: usize) {
+        self.0.fed.fetch_add(bytes as u64, Ordering::Relaxed);
     }
 
     /// Whether an error came from the cancellation, whatever a codec made of it.
@@ -248,6 +266,13 @@ mod tests {
         .unwrap();
         assert_eq!(control.progress().done, 7);
         assert_eq!(control.progress().total, 10);
+
+        // Three of the bytes that were read wait for the encoder.
+        control.feed(5);
+        control.encoded_counter().fetch_add(2, Ordering::Relaxed);
+        assert_eq!(control.progress().done, 4);
+        control.encoded_counter().fetch_add(3, Ordering::Relaxed);
+        assert_eq!(control.progress().done, 7);
     }
 
     #[test]

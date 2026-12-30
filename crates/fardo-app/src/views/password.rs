@@ -42,15 +42,23 @@ pub(super) fn password_field(
 ) -> impl IntoElement + use<> {
     let palette = cx.palette();
     let field = gpui_kit::component::input::Input::new(input)
-        .h(px(telaio_ui::metrics::CONTROL_HEIGHT))
+        // `Styled`'s: the one of `Input` only sizes the fields with several lines.
+        .map(Styled::h_full)
         .mask_toggle();
     v_flex()
         .w_full()
         .gap(px(7.0))
         .child(
-            telaio_ui::components::HoverInput::new(("password", input.entity_id()), input, field)
+            div().h(px(telaio_ui::metrics::CONTROL_HEIGHT)).child(
+                telaio_ui::components::HoverInput::new(
+                    ("password", input.entity_id()),
+                    input,
+                    field,
+                )
                 .focus_halo(true)
-                .invalid(error.is_some()),
+                .invalid(error.is_some())
+                .h_full(),
+            ),
         )
         .children(error.map(|error| {
             div()

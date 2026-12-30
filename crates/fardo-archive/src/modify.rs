@@ -234,7 +234,7 @@ impl Job<'_> {
                     })
                     .map(drop)
             });
-            let encoded = push_kept(writer, old, kept, reader);
+            let encoded = push_kept(writer, old, kept, reader, self.control);
             // When compressing fails the pipe closes, and that is not what went wrong.
             let decoded = decoding
                 .join()
@@ -322,6 +322,7 @@ fn push_kept(
     old: &sevenz_rust2::Archive,
     kept: &[(usize, &str)],
     pipe: std::io::PipeReader,
+    control: &Control,
 ) -> Result<()> {
     let entries = kept
         .iter()
@@ -329,7 +330,10 @@ fn push_kept(
         .collect();
     let readers = kept
         .iter()
-        .map(|(index, _)| SourceReader::new((&pipe).take(old.files[*index].size)))
+        .map(|(index, _)| {
+            let file = (&pipe).take(old.files[*index].size);
+            SourceReader::new(write::sevenz::Fed(file, control.clone()))
+        })
         .collect();
     writer
         .push_archive_entries(entries, readers)

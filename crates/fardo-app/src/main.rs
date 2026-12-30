@@ -82,6 +82,13 @@ fn main() -> ExitCode {
             min: MIN_WINDOW_SIZE,
         };
         let mut options = window::options(cx, &IDENTITY, sizes);
+        if cx.primary_display().is_none() {
+            let (width, height) = WINDOW_SIZE;
+            options.window_bounds = Some(WindowBounds::Windowed(Bounds::new(
+                point(px(0.0), px(0.0)),
+                size(px(width), px(height)),
+            )));
+        }
         let saved = state::window::load();
         if let Some(saved) = saved {
             options.window_bounds = Some(saved_window_bounds(&saved, sizes, cx));
@@ -154,13 +161,19 @@ fn run_small(settings: Settings, orders: Vec<Order>) {
         window::init(cx, &IDENTITY);
         theme::install(cx, &settings);
         let height = SmallView::first_height(orders.len());
-        let size = (theme::metrics::SMALL_WINDOW_WIDTH, height);
+        let first = size(px(theme::metrics::SMALL_WINDOW_WIDTH), px(height));
         let sizes = window::WindowSizes {
-            default: size,
-            min: size,
+            default: (first.width.into(), first.height.into()),
+            min: (first.width.into(), first.height.into()),
+        };
+        // Not the fallback of the main windows, where the screen is not known.
+        let bounds = match cx.primary_display() {
+            Some(display) => Bounds::centered_at(display.visible_bounds().center(), first),
+            None => Bounds::new(point(px(0.0), px(0.0)), first),
         };
         let options = WindowOptions {
             is_resizable: false,
+            window_bounds: Some(WindowBounds::Windowed(bounds)),
             // The window grows and shrinks with what it shows.
             window_min_size: None,
             ..window::options(cx, &IDENTITY, sizes)

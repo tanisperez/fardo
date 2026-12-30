@@ -351,7 +351,7 @@ impl AppView {
         };
         let mono = cx.theme().mono_font_family.clone();
         let name = Input::new(&compose.name)
-            .h(px(CONTROL_HEIGHT))
+            .map(Styled::h_full)
             .disabled(busy)
             .suffix(
                 div()
@@ -374,8 +374,13 @@ impl AppView {
             .child(
                 div()
                     .w(px(NAME_FIELD_WIDTH))
+                    .h(px(CONTROL_HEIGHT))
                     .min_w_0()
-                    .child(HoverInput::new("compose-name", &compose.name, name).focus_halo(true)),
+                    .child(
+                        HoverInput::new("compose-name", &compose.name, name)
+                            .focus_halo(true)
+                            .h_full(),
+                    ),
             )
             .child(
                 div()
