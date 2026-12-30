@@ -15,7 +15,8 @@ use fardo_core::{Entry, EntryKind, Listing, path};
 
 use crate::error::{Error, Result};
 use crate::read::Sink;
-use crate::{Archive, Control, disk};
+use crate::unfinished::PART;
+use crate::{Archive, Control, disk, unfinished};
 
 /// What to do with a file that is already there.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
@@ -106,6 +107,7 @@ pub fn extract(archive: &Archive, extraction: Extraction, control: &Control) -> 
     }
     let listing = archive.listing();
     fs::create_dir_all(extraction.folder)?;
+    unfinished::clean(extraction.folder);
     let mut extractor = Extractor::new(listing, archive.path(), extraction, control);
     extractor.make_folders()?;
     extractor.count_conflicts();
@@ -357,13 +359,16 @@ impl<'a> Extractor<'a> {
         let Some((path, replaces)) = self.settle(index, path)? else {
             return Ok(None);
         };
-        let unfinished = replaces.then(|| unfinished(&path));
+        let unfinished = replaces.then(|| part_name(&path));
         let writing = unfinished.as_ref().unwrap_or(&path);
         // Always a new file: whatever is there, a link included, is never written through.
         let file = OpenOptions::new()
             .write(true)
             .create_new(true)
             .open(writing)?;
+        if replaces {
+            unfinished::hold(&file);
+        }
         self.writing = Some(Writing {
             entry: index,
             path,
@@ -482,7 +487,7 @@ impl<'a> Extractor<'a> {
         let Some((path, replaces)) = self.settle(index, path)? else {
             return Ok(());
         };
-        let unfinished = replaces.then(|| unfinished(&path));
+        let unfinished = replaces.then(|| part_name(&path));
         fs::copy(original, unfinished.as_ref().unwrap_or(&path))?;
         self.keep(Writing {
             entry: index,
@@ -658,9 +663,9 @@ impl Write for LinkOutput {
 }
 
 /// The name of a file until it takes the place of another one.
-fn unfinished(path: &Path) -> PathBuf {
+fn part_name(path: &Path) -> PathBuf {
     let name = path.file_name().unwrap_or_default().to_string_lossy();
-    let name = path::free_name(&format!(".{name}.fardo-part"), |name| {
+    let name = path::free_name(&format!(".{name}{PART}"), |name| {
         fs::symlink_metadata(path.with_file_name(name)).is_ok()
     });
     path.with_file_name(name)

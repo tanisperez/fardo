@@ -284,6 +284,36 @@ fn nothing_is_left_when_it_does_not_finish() {
 }
 
 #[test]
+fn what_a_killed_task_left_is_not_in_the_next_archive() {
+    let root = tempfile::tempdir().unwrap();
+    let folder = sample(root.path());
+    let inside = folder.join("Planos/.old.zip.001.fardo-part");
+    let beside = folder.join(".a.zip.002.fardo-part");
+    let hour = std::time::Duration::from_secs(3600);
+    for path in [&inside, &beside] {
+        let file = fs::File::create_new(path).unwrap();
+        file.set_modified(std::time::SystemTime::now() - hour)
+            .unwrap();
+    }
+    let target = folder.join("a.zip");
+    let recipe = recipe(Format::Zip, None);
+    create(
+        std::slice::from_ref(&folder),
+        &target,
+        &recipe,
+        false,
+        &Control::new(),
+    )
+    .unwrap();
+    let archive = open(&target).unwrap();
+    let listing = archive.listing();
+    assert!(!listing.entries.is_empty());
+    assert!(!listing.entries.iter().any(|e| e.path.contains("fardo")));
+    // Only the folder of the archive is cleaned: the others are not where Fardo writes.
+    assert!(inside.exists() && !beside.exists());
+}
+
+#[test]
 fn a_rar_becomes_a_7z() {
     let data = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/data");
     let root = tempfile::tempdir().unwrap();

@@ -11,6 +11,7 @@ use crate::error::{Error, Result};
 use crate::extract::{self, Answer, Extraction, OnConflict};
 use crate::parts::{PartsWriter, find_parts, part_path};
 use crate::source::{DiskItem, Skip, scan};
+use crate::unfinished::WorkFolder;
 use crate::{Archive, Control, codec, write};
 
 /// How a new archive is made.
@@ -131,19 +132,20 @@ pub fn convert(
     control: &Control,
 ) -> Result<(Created, Vec<extract::Failed>)> {
     let folder = WorkFolder::beside(target)?;
+    let files = folder.files();
     let targets = crate::every_target(&archive.listing().entries);
     let extracted = extract::extract(
         archive,
         Extraction {
             targets: &targets,
-            folder: &folder.0,
+            folder: &files,
             on_conflict: OnConflict::Replace,
             keep_attributes: true,
             ask: &|_| Answer::Cancel,
         },
         control,
     )?;
-    let sources = crate::source::children(&folder.0)?;
+    let sources = crate::source::children(&files)?;
     // Everything that was in the archive goes on.
     let recipe = Recipe {
         skip: Skip::default(),
@@ -151,33 +153,6 @@ pub fn convert(
     };
     let created = create(&sources, target, &recipe, replace, control)?;
     Ok((created, extracted.failed))
-}
-
-/// A folder that goes away with everything it has.
-struct WorkFolder(PathBuf);
-
-impl WorkFolder {
-    /// In the same disk as the archive: the temporary one can be small, or be memory.
-    fn beside(target: &Path) -> io::Result<Self> {
-        let name = target.file_name().unwrap_or_default().to_string_lossy();
-        let wanted = format!(".{name}.fardo-work");
-        let mut last = io::Error::from(io::ErrorKind::AlreadyExists);
-        for number in 1..100 {
-            let path = target.with_file_name(format!("{wanted}{number}"));
-            match std::fs::create_dir(&path) {
-                Ok(()) => return Ok(Self(path)),
-                Err(error) if error.kind() == io::ErrorKind::AlreadyExists => last = error,
-                Err(error) => return Err(error),
-            }
-        }
-        Err(last)
-    }
-}
-
-impl Drop for WorkFolder {
-    fn drop(&mut self) {
-        let _ = std::fs::remove_dir_all(&self.0);
-    }
 }
 
 /// The bytes of a file of the disk, that is opened when they are needed: an archive can have

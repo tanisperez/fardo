@@ -10,6 +10,7 @@ use ignore::Match;
 use ignore::gitignore::Gitignore;
 
 use crate::error::Result;
+use crate::unfinished::is_unfinished;
 use crate::{Control, disk};
 
 /// What a file of the disk is.
@@ -109,7 +110,8 @@ impl Scan {
     }
 }
 
-/// What is left out of the folders. What somebody chose by its name goes in whatever it is.
+/// What is left out of the folders, besides what a task of Fardo has half done. What somebody chose
+/// by its name goes in whatever it is.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Skip {
     /// The files that the systems leave in the folders: `.DS_Store`, `Thumbs.db`, `desktop.ini`.
@@ -148,6 +150,7 @@ impl Skip {
         rules: Option<Rc<Rules>>,
     ) -> Result<(Vec<PathBuf>, Option<Rc<Rules>>)> {
         let mut paths = children(folder)?;
+        paths.retain(|path| !is_unfinished(path));
         if self.system {
             paths.retain(|path| {
                 let name = name_of(path).to_lowercase();
@@ -415,6 +418,8 @@ mod tests {
         let root = tempfile::tempdir().unwrap();
         let folder = sample(root.path());
         fs::write(folder.join("img/Thumbs.db"), "x").unwrap();
+        fs::write(folder.join("img/.a.zip.001.fardo-part"), "x").unwrap();
+        fs::create_dir(folder.join(".a.7z.fardo-work1")).unwrap();
         fs::write(folder.join(".gitignore"), "*.png\nempty/\n").unwrap();
         fs::create_dir(folder.join("keep")).unwrap();
         fs::write(folder.join("keep/.gitignore"), "!b.png\n").unwrap();

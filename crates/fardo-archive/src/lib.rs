@@ -13,6 +13,7 @@ mod modify;
 mod parts;
 mod read;
 mod source;
+mod unfinished;
 mod write;
 
 pub use archive::{Archive, every_target, is_archive};

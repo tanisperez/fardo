@@ -66,6 +66,20 @@ An archive comes from a stranger (`extract.rs`):
 
 If the archive changed on the disk since it was opened, nothing is saved.
 
+## A task that is killed
+
+A task that stops or fails deletes what it left half done. One that is killed cannot, so
+`unfinished.rs` does it later. For example, with a process that dies while it writes `photos.zip`:
+
+1. `.photos.zip.001.fardo-part` stays on the disk. While the process lived it kept the file locked, and
+   the system dropped the lock when it died.
+2. The next time something is written in that folder or extracted to it, Fardo looks for those names. It
+   deletes the ones it can lock and nobody has written for a minute.
+3. The ones of other folders stay, and never go into a new archive.
+
+A disk of the network without locks keeps them: there is no way to know whether another computer is using
+them.
+
 ## Files that leave to be opened
 
 Opening or copying a file extracts it to a private folder of the cache (`state/scratch.rs`). If another
@@ -86,4 +100,6 @@ title bar. It exists only in the builds of the releases (`FARDO_UPDATER=github`)
 | `window.toml` | config folder | the size of the window and whether it was maximized |
 | `open/` | cache folder (`~/.cache/fardo`, `%LOCALAPPDATA%\fardo`) | the files that were opened from an archive |
 | `.NAME.001.fardo-part` | beside the archive | the archive that is being written |
+| `.NAME.fardo-part` | beside the file | the extracted file that will take the place of another one |
+| `.NAME.fardo-work1/` | beside the new archive | the files of an archive that is being converted |
 | `fardo.log` | `~/.local/state/fardo`, `%LOCALAPPDATA%\Fardo\logs` | the log, rotated at 5 MB, 10 files |

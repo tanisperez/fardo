@@ -7,6 +7,7 @@ use std::path::{Path, PathBuf};
 use fardo_core::format::strip_part_number;
 
 use crate::error::{Error, Result};
+use crate::unfinished;
 
 /// The most parts an archive is split in: three digits.
 pub const MAX_PARTS: u64 = 999;
@@ -130,10 +131,10 @@ impl Seek for PartsReader {
 }
 
 /// What a file is called until it is whole.
-fn unfinished(path: &Path) -> PathBuf {
+fn part_name(path: &Path) -> PathBuf {
     let mut name = std::ffi::OsString::from(".");
     name.push(path.file_name().unwrap_or_default());
-    name.push(".fardo-part");
+    name.push(unfinished::PART);
     path.with_file_name(name)
 }
 
@@ -149,7 +150,9 @@ pub(crate) struct PartsWriter {
 }
 
 impl PartsWriter {
+    /// What another one left in the same folder when it was killed is deleted.
     pub(crate) fn create(target: &Path, part_size: Option<u64>) -> Result<Self> {
+        unfinished::clean(target.parent().unwrap_or(Path::new("")));
         let mut writer = Self {
             target: target.to_path_buf(),
             part_size: part_size.filter(|size| *size > 0),
@@ -168,13 +171,14 @@ impl PartsWriter {
                 "the archive needs more than 999 parts",
             ));
         }
-        let name = unfinished(&part_path(&self.target, self.files.len() + 1));
+        let name = part_name(&part_path(&self.target, self.files.len() + 1));
         let _ = fs::remove_file(&name);
         let file = OpenOptions::new()
             .read(true)
             .write(true)
             .create_new(true)
             .open(&name)?;
+        unfinished::hold(&file);
         self.files.push((file, name));
         Ok(())
     }
