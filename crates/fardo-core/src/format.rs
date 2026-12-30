@@ -17,13 +17,13 @@ impl Filter {
     /// Every filter.
     pub const ALL: [Filter; 4] = [Filter::Gzip, Filter::Xz, Filter::Zstd, Filter::Bzip2];
 
-    /// The name people know: `GZ`.
+    /// The name people know: `gz`.
     pub fn label(self) -> &'static str {
         match self {
-            Filter::Gzip => "GZ",
-            Filter::Xz => "XZ",
-            Filter::Zstd => "ZST",
-            Filter::Bzip2 => "BZ2",
+            Filter::Gzip => "gz",
+            Filter::Xz => "xz",
+            Filter::Zstd => "zst",
+            Filter::Bzip2 => "bz2",
         }
     }
 
@@ -127,26 +127,26 @@ impl Format {
         Format::Rpm,
     ];
 
-    /// The name people know: `7Z`, `TAR.GZ`.
+    /// The name people know: `7z`, `tar.gz`.
     pub fn label(self) -> &'static str {
         match self {
-            Format::Zip => "ZIP",
-            Format::SevenZ => "7Z",
-            Format::Tar(None) => "TAR",
-            Format::Tar(Some(Filter::Gzip)) => "TAR.GZ",
-            Format::Tar(Some(Filter::Xz)) => "TAR.XZ",
-            Format::Tar(Some(Filter::Zstd)) => "TAR.ZST",
-            Format::Tar(Some(Filter::Bzip2)) => "TAR.BZ2",
+            Format::Zip => "zip",
+            Format::SevenZ => "7z",
+            Format::Tar(None) => "tar",
+            Format::Tar(Some(Filter::Gzip)) => "tar.gz",
+            Format::Tar(Some(Filter::Xz)) => "tar.xz",
+            Format::Tar(Some(Filter::Zstd)) => "tar.zst",
+            Format::Tar(Some(Filter::Bzip2)) => "tar.bz2",
             Format::Single(filter) => filter.label(),
-            Format::Rar => "RAR",
-            Format::Iso => "ISO",
-            Format::Cab => "CAB",
-            Format::Deb => "DEB",
-            Format::Rpm => "RPM",
+            Format::Rar => "rar",
+            Format::Iso => "iso",
+            Format::Cab => "cab",
+            Format::Deb => "deb",
+            Format::Rpm => "rpm",
         }
     }
 
-    /// The label that fits in an icon: `GZ` for a `TAR.GZ`.
+    /// The label that fits in an icon: `gz` for a `tar.gz`.
     pub fn short_label(self) -> &'static str {
         match self {
             Format::Tar(Some(filter)) => filter.label(),

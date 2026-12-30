@@ -9,7 +9,7 @@ to Fardo, and wins where the two differ.
 
 ## Project
 
-Fardo opens, extracts, makes and changes archives (ZIP, 7Z, TAR, RAR and others) on **Linux and
+Fardo opens, extracts, makes and changes archives (zip, 7z, tar, rar and others) on **Linux and
 Windows** (not macOS), written in Rust with `gpui-kit` and telaio.
 
 The design is an Artifact: https://claude.ai/artifact/DEgeEVcX5r3XxxrfS8CY6z. Its owner edits it: read
@@ -21,9 +21,9 @@ the live page before changing it or writing UI, never a local copy.
 - One window for each archive, without tabs.
 - **An archive can be changed, and nothing changes in it until it is saved.** The new archive is written
   beside the old one, which stays untouched until the new one is whole.
-- Makes and extracts ZIP, 7Z and TAR (alone, GZ, XZ, ZST and BZ2). Only extracts RAR, ISO, CAB, DEB, RPM
-  and single compressed files. RAR is a closed format: only its own program can make one.
-- Passwords are AES-256, in ZIP and 7Z. The weak encryption of old ZIPs can be read, and is never written.
+- Makes and extracts zip, 7z and tar (alone, gz, xz, zst and bz2). Only extracts rar, iso, cab, deb, rpm
+  and single compressed files. The rar format is closed: only its own program can make one.
+- Passwords are AES-256, in zip and 7z. The weak encryption of old zips can be read, and is never written.
 - What comes out never leaves the chosen folder, whatever the archive says. A program inside an archive
   is never started from Fardo.
 - The file managers use the small window: `--extract-here`, `--extract-to` and `--as`.
@@ -58,13 +58,13 @@ repositories.
 
 | Crate | What it reads |
 | --- | --- |
-| `zip` | ZIP |
-| `sevenz-rust2`, `lzma-rust2` | 7Z, XZ |
-| `rars` | RAR, with its own decompressor |
-| `tar`, `flate2`, `zstd` (C), `bzip2` | TAR and its compressions |
-| `cab`, `hadris-iso` | CAB and ISO |
+| `zip` | zip |
+| `sevenz-rust2`, `lzma-rust2` | 7z, xz |
+| `rars` | rar, with its own decompressor |
+| `tar`, `flate2`, `zstd` (C), `bzip2` | tar and its compressions |
+| `cab`, `hadris-iso` | cab and iso |
 
-DEB and RPM are read by `fardo-archive` itself (`read/deb.rs`, `read/rpm.rs`).
+The deb and rpm files are read by `fardo-archive` itself (`read/deb.rs`, `read/rpm.rs`).
 
 ## Testing
 
@@ -75,7 +75,7 @@ DEB and RPM are read by `fardo-archive` itself (`read/deb.rs`, `read/rpm.rs`).
   `unrar`, `bsdtar`, `xorriso`, `cabextract`). The CI sets it on Linux.
 - An app under test runs with its own `XDG_CONFIG_HOME`, `XDG_STATE_HOME`, `XDG_CACHE_HOME` and
   `XDG_DATA_HOME`.
-- The RAR files of the tests come from `rars` (`crates/fardo-archive/tests/data/README.md`): nothing
+- The rar files of the tests come from `rars` (`crates/fardo-archive/tests/data/README.md`): nothing
   here can write one.
 - A change the user sees updates `site/docs-src/pages/` in the same commit, and `make docs` passes.
 - `packaging/linux/test-install.sh` tests the install script without network.

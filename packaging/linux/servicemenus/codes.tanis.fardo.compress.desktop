@@ -10,26 +10,26 @@ X-KDE-Submenu[gl]=Comprimir con Fardo
 X-KDE-Submenu[it]=Comprimi con Fardo
 
 [Desktop Action zip]
-Name=As ZIP
-Name[es]=En ZIP
-Name[gl]=En ZIP
-Name[it]=In ZIP
+Name=As zip
+Name[es]=En zip
+Name[gl]=En zip
+Name[it]=In zip
 Icon=codes.tanis.fardo
 Exec=fardo --as zip %F
 
 [Desktop Action sevenz]
-Name=As 7Z
-Name[es]=En 7Z
-Name[gl]=En 7Z
-Name[it]=In 7Z
+Name=As 7z
+Name[es]=En 7z
+Name[gl]=En 7z
+Name[it]=In 7z
 Icon=codes.tanis.fardo
 Exec=fardo --as 7z %F
 
 [Desktop Action zstd]
-Name=As TAR.ZST
-Name[es]=En TAR.ZST
-Name[gl]=En TAR.ZST
-Name[it]=In TAR.ZST
+Name=As tar.zst
+Name[es]=En tar.zst
+Name[gl]=En tar.zst
+Name[it]=In tar.zst
 Icon=codes.tanis.fardo
 Exec=fardo --as tar.zst %F
 

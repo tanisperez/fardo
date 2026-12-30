@@ -22,7 +22,7 @@ pub(crate) fn error(error: sevenz_rust2::Error) -> Error {
         SevenZ::UnsupportedCompressionMethod(what) => Error::Unsupported(what),
         SevenZ::Unsupported(what) => Error::Unsupported(what.into_owned()),
         SevenZ::ExternalUnsupported | SevenZ::UnsupportedVersion { .. } => {
-            Error::Unsupported("this version of 7Z".to_string())
+            Error::Unsupported("this version of 7z".to_string())
         }
         error => Error::Damaged(error.to_string()),
     }

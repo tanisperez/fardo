@@ -301,10 +301,10 @@ _version: 2
   gl: "Comprobando cada ficheiro"
   it: "Verifica di ogni file"
 "progress.converting":
-  en: "Converting to 7Z"
-  es: "Convirtiendo a 7Z"
-  gl: "Convertendo a 7Z"
-  it: "Conversione in 7Z"
+  en: "Converting to 7z"
+  es: "Convirtiendo a 7z"
+  gl: "Convertendo a 7z"
+  it: "Conversione in 7z"
 "progress.asking":
   en: "Waiting for what to do with %{name}"
   es: "En pausa hasta decidir qué hacer con %{name}"
@@ -391,7 +391,7 @@ _version: 2
   gl: "Volver extraer"
   it: "Estrai di nuovo"
 "notice.read_only":
-  en: "%{format} archives open and extract, but they cannot be changed."
+  en: "Archives in %{format} open and extract, but they cannot be changed."
   es: "Los %{format} se abren y se extraen, pero no se pueden cambiar."
   gl: "Os %{format} ábrense e extráense, pero non se poden cambiar."
   it: "Gli archivi %{format} si aprono e si estraggono, ma non si possono modificare."
@@ -401,10 +401,10 @@ _version: 2
   gl: "Un arquivo en partes ábrese e extráese, pero non se pode cambiar."
   it: "Un archivio in parti si apre e si estrae, ma non si può modificare."
 "notice.convert":
-  en: "Convert to 7Z"
-  es: "Convertir a 7Z"
-  gl: "Converter a 7Z"
-  it: "Converti in 7Z"
+  en: "Convert to 7z"
+  es: "Convertir a 7z"
+  gl: "Converter a 7z"
+  it: "Converti in 7z"
 "notice.damaged":
   en: "The %{format} is damaged: %{damaged} of its %{files} cannot be read."
   es: "El %{format} está dañado: de sus %{files}, no se pueden leer %{damaged}."
@@ -521,10 +521,10 @@ _version: 2
   gl: "%{count} que se quitarán"
   it: "%{count} che saranno rimossi"
 "changes.slow":
-  en: "%{format} archives are compressed again from the start. It will take longer than a ZIP."
-  es: "Los %{format} se vuelven a comprimir enteros. Tardará más que un ZIP."
-  gl: "Os %{format} vólvense comprimir enteiros. Tardará máis ca un ZIP."
-  it: "Gli archivi %{format} vengono ricompressi per intero. Ci vorrà più di uno ZIP."
+  en: "Archives in %{format} are compressed again from the start. It will take longer than a zip."
+  es: "Los %{format} se vuelven a comprimir enteros. Tardará más que un zip."
+  gl: "Os %{format} vólvense comprimir enteiros. Tardará máis ca un zip."
+  it: "Gli archivi %{format} vengono ricompressi per intero. Ci vorrà più di uno zip."
 "changes.new_folder":
   en: "New folder"
   es: "Nueva carpeta"
@@ -721,10 +721,10 @@ _version: 2
   gl: "Sen contrasinal"
   it: "Senza password"
 "compose.no_tar_password":
-  en: "TAR archives have no password. To encrypt, use 7Z or ZIP."
-  es: "Los TAR no admiten contraseña. Para cifrar, usa 7Z o ZIP."
-  gl: "Os TAR non admiten contrasinal. Para cifrar, usa 7Z ou ZIP."
-  it: "Gli archivi TAR non hanno password. Per cifrare usa 7Z o ZIP."
+  en: "Archives in tar have no password. To encrypt, use 7z or zip."
+  es: "Los tar no admiten contraseña. Para cifrar, usa 7z o zip."
+  gl: "Os tar non admiten contrasinal. Para cifrar, usa 7z ou zip."
+  it: "Gli archivi tar non hanno password. Per cifrare usa 7z o zip."
 "compose.hide_names":
   en: "Hide the names too"
   es: "Ocultar también los nombres"

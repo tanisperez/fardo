@@ -31,7 +31,7 @@ unfolded and searched.
    destination is marked as blocked.
 4. The table draws only the rows on screen.
 
-A compressed TAR has no index: the whole file is read once to list it, with its progress.
+A compressed tar has no index: the whole file is read once to list it, with its progress.
 
 ## Tasks
 
@@ -59,8 +59,8 @@ An archive comes from a stranger (`extract.rs`):
 1. The user adds `notes.txt` to `photos.zip` and deletes `old.jpg`. The tree notes both, and the file on
    the disk is the same.
 2. Saving turns the tree into a `Plan` (`fardo-core/src/tree.rs`).
-3. `modify.rs` writes the new archive beside the old one, with another name. A ZIP copies the files that
-   stay as they are, compressed. A 7Z compresses again only the blocks that lose a file. A compressed TAR
+3. `modify.rs` writes the new archive beside the old one, with another name. A zip copies the files that
+   stay as they are, compressed. A 7z compresses again only the blocks that lose a file. A compressed tar
    is compressed again whole.
 4. The new archive takes the name of the old one. If something fails before, the old one is untouched.
 

@@ -13,7 +13,7 @@ use crate::display_identity;
 /// Where `--help` sends people for more.
 pub const DOCS_URL: &str = "https://fardo.tanis.codes/docs/command-line.html";
 
-const TAGLINE: &str = "Open, extract and make ZIP, 7Z, TAR, RAR and other archives.";
+const TAGLINE: &str = "Open, extract and make zip, 7z, tar, rar and other archives.";
 
 /// What an informational option asks for.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

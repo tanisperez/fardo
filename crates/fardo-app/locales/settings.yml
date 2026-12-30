@@ -176,10 +176,10 @@ _version: 2
   gl: "Conservar permisos e datas"
   it: "Conserva permessi e date"
 "settings.keep_attributes_detail":
-  en: "The ones that TAR, 7Z and the ZIP files made in Linux keep."
-  es: "Los que guardan los TAR, los 7Z y los ZIP hechos en Linux."
-  gl: "Os que gardan os TAR, os 7Z e os ZIP feitos en Linux."
-  it: "Quelli salvati nei TAR, nei 7Z e negli ZIP creati in Linux."
+  en: "The ones that tar, 7z and the zip files made in Linux keep."
+  es: "Los que guardan los tar, los 7z y los zip hechos en Linux."
+  gl: "Os que gardan os tar, os 7z e os zip feitos en Linux."
+  it: "Quelli salvati nei tar, nei 7z e negli zip creati in Linux."
 "settings.warn_growth":
   en: "Warn when it grows too much"
   es: "Avisar si se expande demasiado"
@@ -271,10 +271,10 @@ _version: 2
   gl: "Asociar"
   it: "Associa"
 "formats.rar":
-  en: "RAR is a closed format: Fardo opens and extracts it, but nobody else can make one."
-  es: "RAR es un formato cerrado: Fardo lo abre y lo extrae, pero solo su programa puede crearlo."
-  gl: "RAR é un formato pechado: Fardo ábreo e extráeo, pero só o seu programa pode crealo."
-  it: "RAR è un formato chiuso: Fardo lo apre e lo estrae, ma solo il suo programma può crearlo."
+  en: "The rar format is closed: Fardo opens and extracts it, but only its own program can make one."
+  es: "El formato rar es cerrado: Fardo lo abre y lo extrae, pero solo su programa puede crearlo."
+  gl: "O formato rar é pechado: Fardo ábreo e extráeo, pero só o seu programa pode crealo."
+  it: "Il formato rar è chiuso: Fardo lo apre e lo estrae, ma solo il suo programma può crearlo."
 "formats.windows":
   en: "Archives that open with Fardo"
   es: "Archivos que se abren con Fardo"

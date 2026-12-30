@@ -6,7 +6,7 @@
 ![Platforms](https://img.shields.io/badge/platforms-Linux%20%C2%B7%20Windows-blue)
 
 Fardo is a light, native archive manager for Linux and Windows, written in Rust. It opens, extracts,
-makes and changes ZIP, 7Z and TAR archives, and extracts RAR, ISO, CAB, DEB and RPM. No accounts, no
+makes and changes zip, 7z and tar archives, and extracts rar, iso, cab, deb and rpm. No accounts, no
 telemetry.
 
 [Website](https://fardo.tanis.codes) · [Documentation](https://fardo.tanis.codes/docs/) ·
@@ -14,7 +14,7 @@ telemetry.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="site/img/hero-dark.webp">
-  <img alt="The Fardo window with the files of a ZIP: their size, what they take compressed and what is saved" src="site/img/hero-light.webp">
+  <img alt="The Fardo window with the files of a zip: their size, what they take compressed and what is saved" src="site/img/hero-light.webp">
 </picture>
 
 ## Features
@@ -24,7 +24,7 @@ telemetry.
 - **Take out what is needed.** Everything, or only what is selected. Several loose files get a folder of
   their own.
 - **Change an archive.** Add, rename and remove files. Nothing changes until it is saved.
-- **Passwords.** AES-256 in ZIP and 7Z, and 7Z can hide the names too.
+- **Passwords.** AES-256 in zip and 7z, and 7z can hide the names too.
 - **Careful with strangers.** Files that try to land out of the chosen folder stay in the archive, and one
   that would fill the disk asks first.
 - **From the file manager.** Extract here and compress, in the menus of Dolphin and of the Explorer.
